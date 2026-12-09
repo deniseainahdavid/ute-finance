@@ -1,0 +1,3481 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;overflow-x:hidden;}body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000927;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+/* interactive controls go width:100% on mobile — without border-box the padding overflows the container ("floating buttons"). Scoped to controls so the content-box-tuned layout is untouched. */
+/* HubSpot's default content CSS forces box-sizing:content-box !important on controls,
+   which makes our width:100% mobile buttons overflow by their padding — beat it with !important. */
+.tafs-btn,button,input,select,textarea{box-sizing:border-box !important;}
+/* The loan-widget (home hero) injects its own main.css with a global *{box-sizing:border-box}
+   that leaks onto our content-box-tuned layout and shrinks every wrap on the home page only.
+   Re-assert content-box on our own elements (class specificity beats the widget's universal *);
+   modules that purposely use border-box re-declare it in their scoped CSS, which loads later and wins. */
+[class*="__wrap"],[class*="__inner"],[class*="__head"]{box-sizing:content-box;}
+
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+
+
+#hs_cos_wrapper_main-module-1 .tafs-nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  background:#fff;
+  border-bottom:1px solid rgba(0,9,39,.06);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__inner {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  max-width:1200px;
+  margin-inline:auto;
+  height:64px;
+  padding:0 40px;
+  gap:24px;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__logo {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  justify-self:start;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__logo-icon {
+  height:44px;
+  width:auto;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__logo-word {
+  height:44px;
+  width:auto;
+  filter:brightness(0);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  justify-self:center;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__item {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  height:64px;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links a {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  line-height:20px;
+  color:#545454;
+  text-decoration:none;
+  transition:color .15s ease;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:100%;
+  height:12px;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links a:hover { color:#0099FF; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__caret {
+  opacity:.65;
+  transition:transform .2s ease;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub:hover .tafs-nav__caret { transform:rotate(180deg); }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega {
+  position:absolute;
+  top:100%;
+  left:0;
+  min-width:260px;
+  width:max-content;
+  max-width:720px;
+  background:#fff;
+  border:1px solid rgba(0,9,39,.08);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 20px 45px rgba(0,9,39,.14);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-6px);
+  transition:opacity .18s ease,transform .18s ease;
+  z-index:200;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub:hover .tafs-nav__mega,
+#hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub:focus-within .tafs-nav__mega {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-head {
+  background:#EAF1FB;
+  color:#6B7280;
+  font-family:"Poppins",sans-serif;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:10px 22px;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-item {
+  display:flex !important;
+  align-items:center;
+  gap:14px;
+  padding:14px 22px;
+  border-bottom:1px solid rgba(0,9,39,.06);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-item:hover { background:#F6FAFE; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-ico {
+  flex:0 0 auto;
+  width:52px;
+  height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-ico img {
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-label {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  color:#000927;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-item:hover .tafs-nav__mega-label { color:#0099FF; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega--list { overflow:visible; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega--list .tafs-nav__mega-head { border-radius:13px 13px 0 0; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega--list .tafs-nav__mega-row:last-child>.tafs-nav__mega-item {
+  border-bottom:0;
+  border-radius:0 0 13px 13px;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row { display:block; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__chev {
+  flex:0 0 auto;
+  margin-left:auto;
+  padding-left:24px;
+  box-sizing:content-box;
+  color:#545454;
+  opacity:.65;
+  transition:transform .2s ease,color .15s ease,opacity .15s ease;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:hover>.tafs-nav__mega-item,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:focus-within>.tafs-nav__mega-item,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open>.tafs-nav__mega-item { background:#F6FAFE; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:hover>.tafs-nav__mega-item .tafs-nav__mega-label,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:focus-within>.tafs-nav__mega-item .tafs-nav__mega-label,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open>.tafs-nav__mega-item .tafs-nav__mega-label { color:#0099FF; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:hover .tafs-nav__chev,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:focus-within .tafs-nav__chev,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open .tafs-nav__chev {
+  color:#0099FF;
+  opacity:1;
+  transform:translateX(2px);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__fly-toggle { display:none; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__fly {
+  position:absolute;
+  top:-1px;
+  left:100%;
+  padding-left:8px;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(-6px);
+  transition:opacity .18s ease,transform .18s ease;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:hover>.tafs-nav__fly,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:focus-within>.tafs-nav__fly,
+#hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open>.tafs-nav__fly {
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__fly-panel {
+  min-width:260px;
+  width:max-content;
+  background:#fff;
+  border:1px solid rgba(0,9,39,.08);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 20px 45px rgba(0,9,39,.14);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__fly-item {
+  display:flex;
+  align-items:center;
+  padding:13px 22px;
+  font-size:15px;
+  line-height:20px;
+  color:#000927;
+  border-bottom:1px solid rgba(0,9,39,.06);
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__fly-item:last-child { border-bottom:0; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__fly-item:hover {
+  background:#F6FAFE;
+  color:#0099FF;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__right {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  justify-self:end;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__phone {
+  display:inline-flex;
+  align-items:center;
+  padding:6px 16px;
+  border-radius:666px;
+  background:#5BABE2;
+  color:#fff;
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  text-decoration:none;
+  transition:background .15s ease;
+  white-space:nowrap;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__phone:hover { background:#0099FF; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__burger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  padding:8px;
+  background:none;
+  border:0;
+  cursor:pointer;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__burger span {
+  display:block;
+  width:24px;
+  height:2px;
+  background:#000927;
+  transition:transform .25s ease,opacity .2s ease;
+  transform-origin:center;
+}
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__burger[aria-expanded="true"] span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__burger[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__burger[aria-expanded="true"] span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+#hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__menu-phone { display:none; }
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-1 .tafs-nav__inner {
+    grid-template-columns:1fr auto;
+    padding:0 20px;
+    min-height:64px;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__burger { display:inline-flex; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__phone { display:none; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links {
+    position:fixed;
+    left:0;
+    right:auto;
+    top:64px;
+    width:100vw;
+    max-width:100vw;
+    justify-self:stretch;
+    box-sizing:border-box;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    padding:16px 24px 28px;
+    background:#fff;
+    box-shadow:0 12px 24px rgba(0,9,39,.08);
+    transform:translateY(-130%);
+    transition:transform .25s ease;
+    z-index:99;
+    max-height:calc(100dvh - 64px);
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub:hover .tafs-nav__caret { transform:none; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub.is-expanded .tafs-nav__caret { transform:rotate(180deg); }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links *,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-grid {
+    max-width:100%;
+    box-sizing:border-box;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links.is-open { transform:translateY(0); }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__item,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    width:100%;
+    height:auto;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links .tafs-nav__item>a {
+    width:100%;
+    justify-content:space-between;
+    font-size:17px;
+    color:#000927;
+    padding:12px 4px;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__caret { opacity:.55; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub.is-expanded .tafs-nav__caret { transform:rotate(180deg); }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega {
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    border:0;
+    border-radius:0;
+    width:auto;
+    max-width:none;
+    min-width:0;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__item--has-sub.is-expanded .tafs-nav__mega { max-height:1200px; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-head { display:none; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-grid { grid-template-columns:1fr !important; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-item {
+    padding:12px 4px 12px 18px;
+    border-bottom:0;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-ico { display:none; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-label {
+    font-size:15px;
+    color:#545454;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega--list { overflow:hidden; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega--list .tafs-nav__mega-head,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega--list .tafs-nav__mega-row:last-child>.tafs-nav__mega-item { border-radius:0; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly>.tafs-nav__mega-item {
+    flex:1 1 0;
+    min-width:0;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:hover>.tafs-nav__mega-item,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:focus-within>.tafs-nav__mega-item,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open>.tafs-nav__mega-item { background:none; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:hover>.tafs-nav__mega-item .tafs-nav__mega-label,
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly:focus-within>.tafs-nav__mega-item .tafs-nav__mega-label { color:#545454; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open>.tafs-nav__mega-item .tafs-nav__mega-label { color:#000927; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__chev { display:none; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__fly-toggle {
+    display:inline-flex;
+    flex:0 0 44px;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    background:none;
+    border:0;
+    color:#545454;
+    opacity:.55;
+    cursor:pointer;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__fly-toggle svg { transition:transform .2s ease; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open .tafs-nav__fly-toggle svg { transform:rotate(180deg); }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__fly {
+    position:static;
+    flex:0 0 100%;
+    padding:0;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__mega-row--has-fly.is-open>.tafs-nav__fly { max-height:900px; }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__fly-panel {
+    min-width:0;
+    width:auto;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__fly-item {
+    padding:10px 4px 10px 34px;
+    font-size:14px;
+    color:#545454;
+    border-bottom:0;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__menu-phone {
+    display:flex;
+    justify-content:center;
+    width:100%;
+    margin-top:14px;
+    padding:13px 16px;
+    border-radius:666px;
+    background:#5BABE2;
+    color:#fff;
+    font-size:15px;
+  }
+
+  #hs_cos_wrapper_main-module-1 .tafs-nav__links a.tafs-nav__menu-phone:hover {
+    background:#0099FF;
+    color:#fff;
+  }
+}
+
+
+
+#hs_cos_wrapper_main-module-2 .tafs-hero {
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact {
+  min-height:100vh;
+  align-items:center;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light {
+  background:#f5f7fb;
+  min-height:0;
+  padding:135px 0 56px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__video,
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__overlay,
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__bottom-img { display:none; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__inner {
+  grid-template-columns:1fr;
+  max-width:1140px;
+  padding:0;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__content { max-width:1140px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__title {
+  color:#000927;
+  font-size:50px;
+  line-height:55px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light.tafs-hero--narrowh .tafs-hero__title { max-width:800px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__hl { color:#000927; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__sub { max-width:none; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__sub p { color:rgba(0,0,0,.75); }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__tag {
+  background:#5BABE2;
+  color:#fff;
+  border-radius:8px;
+  padding:4px 12px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-btn--white {
+  background:#5BABE2;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-btn--ghost {
+  color:#0A1B3D;
+  border-color:rgba(10,27,61,.25);
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact .tafs-hero__inner {
+  grid-template-columns:1fr;
+  justify-items:center;
+  text-align:center;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact .tafs-hero__content {
+  max-width:1140px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact .tafs-hero__title {
+  font-size:50px;
+  line-height:55px;
+  max-width:1140px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact .tafs-hero__sub { max-width:1080px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact .tafs-hero__cta {
+  margin-top:48px;
+  justify-content:center;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__video {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__bottom-img {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  width:100%;
+  height:auto;
+  z-index:1;
+  pointer-events:none;
+  opacity:0.001;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__overlay {
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__inner {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1140px;
+  margin-inline:auto;
+  padding:0 64px;
+  display:grid;
+  grid-template-columns:1fr 512px;
+  align-items:center;
+  gap:48px;
+}
+
+@media (min-width:1024px) {
+  #hs_cos_wrapper_main-module-2 .tafs-hero__inner:has(.tafs-hero__widget) {
+    padding-inline:0;
+    gap:60px;
+  }
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__content { max-width:600px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__tag {
+  display:inline-flex;
+  align-items:center;
+  padding:6px 14px;
+  margin-bottom:24px;
+  border-radius:80px;
+  background:rgba(0,0,0,0.09);
+  border:1px solid rgba(255,255,255,0.5);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:50px;
+  line-height:55px;
+  color:#fff;
+  margin:0 0 20px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__hl {
+  font-style:normal;
+  color:#81DBFC;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--hlwhite .tafs-hero__hl { color:#fff; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--hlwhite:not(.tafs-hero--compact):not(.tafs-hero--light) .tafs-hero__content { max-width:568px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__sub {
+  max-width:480px;
+  margin-bottom:28px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--hlwhite .tafs-hero__sub { max-width:568px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero--compact .tafs-hero__sub { max-width:1080px; }
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__sub p {
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:22.4px;
+  color:rgba(255,255,255,0.85);
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__cta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__card {
+  width:512px;
+  height:428px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.75);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__widget {
+  width:512px;
+  max-width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 18px 55px rgba(0,9,39,0.16);
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-hero__iframe {
+  display:block;
+  width:100%;
+  border:0;
+  height:min(var(--widget-h,620px),calc(100vh - 130px));
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 20px;
+  border-radius:666px;
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:22px;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  white-space:nowrap;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-btn:hover {
+  transform:translateY(-1px);
+  text-decoration:none;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-btn--white {
+  background:#fff;
+  color:#000000;
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-btn--white:hover { box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+
+#hs_cos_wrapper_main-module-2 .tafs-btn--ghost {
+  background:rgba(255,255,255,0.001);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.45);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+
+#hs_cos_wrapper_main-module-2 .tafs-btn--ghost:hover { background:rgba(255,255,255,0.1); }
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-2 .tafs-hero { min-height:720px; }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__inner {
+    grid-template-columns:1fr;
+    padding:0 32px;
+  }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__inner { padding:0 32px; }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__card { display:none; }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__widget {
+    width:min(512px,100%);
+    margin-top:20px;
+  }
+}
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-2 .tafs-hero {
+    min-height:0;
+    padding-block:120px 64px;
+  }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__inner,
+  #hs_cos_wrapper_main-module-2 .tafs-hero--light .tafs-hero__inner { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__title {
+    font-size:36px;
+    line-height:40px;
+  }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__cta {
+    flex-direction:column;
+    align-items:stretch;
+    width:100%;
+  }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__cta .tafs-btn { width:100%; }
+
+  #hs_cos_wrapper_main-module-2 .tafs-hero__iframe { height:min(var(--widget-h,620px),calc(100svh - 120px)); }
+}
+
+
+
+#hs_cos_wrapper_main-module-3 .tafs-fi {
+  background:#fff;
+  padding:96px 0;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__wrap {
+  max-width:1140px;
+  margin-inline:auto;
+  padding:0;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__feature { min-width:0; }
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__head { margin-bottom:40px; }
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__eyebrow {
+  display:inline-flex;
+  align-items:center;
+  padding:4px 12px;
+  border-radius:8px;
+  background:#5BABE2;
+  color:#fff;
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  margin-bottom:18px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:42px;
+  line-height:50px;
+  color:#000927;
+  margin:0 0 14px;
+  max-width:800px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__sub {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  color:rgba(0,0,0,.7);
+  margin-bottom:22px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__sub p { margin:0; }
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__cta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+  margin-bottom:56px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__map {
+  border-radius:22px;
+  overflow:hidden;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__map img {
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__text-title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:36px;
+  line-height:1.2;
+  color:#000000;
+  margin:0 0 18px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__text-body {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  line-height:1.4;
+  color:rgba(0,0,0,.7);
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__text-body p { margin:0 0 14px; }
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__text-body p:last-child { margin-bottom:0; }
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__features {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__feature {
+  background:#fff;
+  border:1px solid #ECEFF4;
+  border-radius:16px;
+  padding:24px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__feature-ico svg {
+  width:24px;
+  height:24px;
+  margin-bottom:14px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__feature-ico img {
+  height:32px;
+  width:auto;
+  max-width:48px;
+  object-fit:contain;
+  margin-bottom:14px;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__feature-title {
+  font-family:"Inter",sans-serif;
+  font-weight:600;
+  font-size:18px;
+  line-height:25px;
+  color:#000000;
+  margin:0 0 8px;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-fi__feature-desc {
+  font-family:"Poppins",sans-serif;
+  font-weight:400;
+  font-size:14px;
+  line-height:20px;
+  color:rgba(0,0,0,.7);
+  margin:0;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 20px;
+  border-radius:666px;
+  font-family:"Poppins",sans-serif;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.4;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-btn--soft {
+  background:#5BABE2;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-btn--soft:hover { background:#0099FF; }
+
+#hs_cos_wrapper_main-module-3 .tafs-btn--white {
+  background:transparent;
+  color:#000;
+  border:1px solid #000;
+}
+
+#hs_cos_wrapper_main-module-3 .tafs-btn--white:hover { background:rgba(0,0,0,.05); }
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-3 .tafs-fi { padding:64px 0; }
+
+  #hs_cos_wrapper_main-module-3 .tafs-fi__wrap { padding:0 32px; }
+
+  #hs_cos_wrapper_main-module-3 .tafs-fi__grid {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+
+  #hs_cos_wrapper_main-module-3 .tafs-fi__features { grid-template-columns:repeat(2,1fr); }
+}
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-3 .tafs-fi__wrap { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-3 .tafs-fi__title { font-size:32px; }
+
+  #hs_cos_wrapper_main-module-3 .tafs-fi__features { grid-template-columns:1fr; }
+
+  #hs_cos_wrapper_main-module-3 .tafs-fi__cta { flex-direction:column; }
+
+  #hs_cos_wrapper_main-module-3 .tafs-btn { width:100%; }
+}
+
+
+
+#hs_cos_wrapper_main-module-4 .tafs-gr {
+  background:#fff;
+  padding:96px 0;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr--tall {
+  padding-top:120px;
+  padding-bottom:120px;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr--xtall { padding-bottom:140px; }
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__widget {
+  margin:32px auto 8px;
+  max-width:1140px;
+  min-height:320px;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__link { margin-top:24px; }
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__wrap {
+  max-width:960px;
+  margin-inline:auto;
+  padding:0 64px;
+  text-align:center;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__logo {
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__lockup {
+  width:192px;
+  height:auto;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:50px;
+  line-height:1.1;
+  color:#000927;
+  margin:0 0 12px;
+  max-width:800px;
+  margin-inline:auto;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__sub {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  color:rgba(0,0,0,.7);
+  max-width:500px;
+  margin:0 auto 28px;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__sub p { margin:0; }
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__link {
+  display:inline-block;
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  color:#ffffff;
+  text-decoration:none;
+  background:#5BABE2;
+  padding:8px 18px;
+  border-radius:666px;
+}
+
+#hs_cos_wrapper_main-module-4 .tafs-gr__link:hover { background:#0099FF; }
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-4 .tafs-gr { padding:64px 0; }
+
+  #hs_cos_wrapper_main-module-4 .tafs-gr__wrap { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-4 .tafs-gr__title { font-size:28px; }
+}
+
+
+
+#hs_cos_wrapper_main-module-5 .tafs-stats {
+  background:#fff;
+  padding:0 0 78px;
+}
+
+#hs_cos_wrapper_main-module-5 .tafs-stats__wrap {
+  max-width:1140px;
+  margin-inline:auto;
+  padding:0;
+}
+
+#hs_cos_wrapper_main-module-5 .tafs-stats__row {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:17px;
+}
+
+#hs_cos_wrapper_main-module-5 .tafs-stats__row>li { min-width:0; }
+
+#hs_cos_wrapper_main-module-5 .tafs-stats__item {
+  background:#fff;
+  border:1px solid #ECEFF4;
+  border-radius:18px;
+  padding:24px 22px;
+  box-shadow:0 4px 18px rgba(10,27,61,.04);
+}
+
+#hs_cos_wrapper_main-module-5 .tafs-stats__value {
+  display:block;
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:32px;
+  line-height:1;
+  color:#5BABE2;
+  margin:0 0 8px;
+}
+
+#hs_cos_wrapper_main-module-5 .tafs-stats__label {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  line-height:1.35;
+  color:rgba(0,0,0,.7);
+}
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-5 .tafs-stats__wrap { padding:0 32px; }
+
+  #hs_cos_wrapper_main-module-5 .tafs-stats__row { grid-template-columns:1fr; }
+}
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-5 .tafs-stats__wrap { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-5 .tafs-stats__value { font-size:28px; }
+}
+
+
+
+#hs_cos_wrapper_main-module-6 .tafs-proc {
+  position:relative;
+  background:#F5F7FB;
+  padding:130px 0 100px;
+  overflow:hidden;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__bg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 100%;
+  z-index:0;
+  opacity:.42;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc--lowbg .tafs-proc__bg {
+  top:auto;
+  bottom:0;
+  height:62%;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 24%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 24%);
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:340px;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 100%);
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:240px;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(0deg,#F5F7FB 0%,rgba(245,247,251,0) 100%);
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__wrap {
+  position:relative;
+  z-index:2;
+  max-width:1140px;
+  margin-inline:auto;
+  padding:0;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__step { min-width:0; }
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__head {
+  max-width:800px;
+  margin:0 0 28px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__eyebrow {
+  display:inline-flex;
+  align-items:center;
+  padding:4px 12px;
+  border-radius:8px;
+  background:#5BABE2;
+  color:#fff;
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  margin-bottom:28px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:42px;
+  line-height:1.19;
+  color:#000927;
+  margin:0 0 16px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc--big .tafs-proc__title {
+  font-size:50px;
+  line-height:55px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__intro {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  color:rgba(0,0,0,.7);
+  margin-bottom:34px;
+  max-width:400px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__intro p { margin:0; }
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__cta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__steps {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(var(--proc-cols,4),minmax(0,1fr));
+  gap:16px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__step {
+  background:#fff;
+  border-radius:16px;
+  padding:32px;
+  box-shadow:0 10px 30px rgba(10,27,61,.06);
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__step-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__num {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:22px;
+  color:rgba(173,173,173,.7);
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__ico svg {
+  width:22px;
+  height:22px;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__step-title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:26px;
+  line-height:1.2;
+  color:#000000;
+  margin:0 0 12px;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-proc__step-desc {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  color:rgba(0,0,0,.7);
+  margin:0;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 20px;
+  border-radius:666px;
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.4;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-btn--soft {
+  background:#5BABE2;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-btn--soft:hover {
+  background:#0099FF;
+  color:#ffffff;
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-btn--white {
+  background:#fff;
+  color:#000000;
+  box-shadow:0 2px 10px rgba(10,27,61,.06);
+}
+
+#hs_cos_wrapper_main-module-6 .tafs-btn--white:hover { box-shadow:0 6px 18px rgba(10,27,61,.12); }
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-6 .tafs-proc { padding:80px 0; }
+
+  #hs_cos_wrapper_main-module-6 .tafs-proc__wrap { padding:0 32px; }
+
+  #hs_cos_wrapper_main-module-6 .tafs-proc__steps { grid-template-columns:1fr; }
+}
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-6 .tafs-proc__wrap { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-6 .tafs-proc__title { font-size:32px; }
+
+  #hs_cos_wrapper_main-module-6 .tafs-proc__steps { grid-template-columns:1fr; }
+
+  #hs_cos_wrapper_main-module-6 .tafs-proc__cta { flex-direction:column; }
+
+  #hs_cos_wrapper_main-module-6 .tafs-btn { width:100%; }
+}
+
+
+#hs_cos_wrapper_main-module-7 .tafs-ps {
+  background:#fff;
+  padding:0 0 112px;
+}
+
+#hs_cos_wrapper_main-module-7 .tafs-ps--alt {
+  background:#F5F7FB;
+  padding-bottom:0;
+}
+
+#hs_cos_wrapper_main-module-7 .tafs-ps__inner {
+  max-width:1140px;
+  margin:0 auto;
+  padding-inline:30px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+#hs_cos_wrapper_main-module-7 .tafs-ps__label {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  color:rgba(0,0,0,.7);
+  margin:0;
+  align-self:flex-start;
+  white-space:nowrap;
+}
+
+#hs_cos_wrapper_main-module-7 .tafs-ps__marquee {
+  width:100%;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+}
+
+#hs_cos_wrapper_main-module-7 .tafs-ps__track {
+  display:flex;
+  gap:56px;
+  width:max-content;
+  animation:tafs-ps-scroll 130s linear infinite;
+  align-items:center;
+}
+
+#hs_cos_wrapper_main-module-7 .tafs-ps__track img {
+  height:50px;
+  width:auto;
+  opacity:.85;
+  flex:0 0 auto;
+  filter:grayscale(.15);
+}
+
+@keyframes tafs-ps-scroll {
+  from { transform:translateX(0); }
+  to { transform:translateX(-50%); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #hs_cos_wrapper_main-module-7 .tafs-ps__track { animation:none; }
+}
+
+
+#hs_cos_wrapper_main-module-8 .tafs-faq {
+  background:#F5F7FB;
+  padding:120px 0 160px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__wrap {
+  max-width:1140px;
+  margin-inline:auto;
+  padding:0;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__head {
+  text-align:left;
+  margin-bottom:56px;
+  max-width:1140px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-pill {
+  display:inline-flex;
+  padding:4px 12px;
+  border-radius:8px;
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  margin-bottom:28px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-pill--brand {
+  background:#5BABE2;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:42px;
+  line-height:1.2;
+  color:#000927;
+  margin:0 0 16px;
+  max-width:800px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq--big .tafs-faq__title {
+  font-size:50px;
+  line-height:55px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__intro {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  color:rgba(0,0,0,.7);
+  max-width:1140px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__intro p {
+  margin:0;
+  font-family:"Poppins",sans-serif !important;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__list {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__item details {
+  background:#5BABE2;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__item summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:24px;
+  cursor:pointer;
+  list-style:none;
+  font-family:"Inter",sans-serif;
+  font-weight:500;
+  font-size:20px;
+  line-height:24px;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__item summary>span { flex:1; }
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__item summary::-webkit-details-marker { display:none; }
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__icon {
+  flex-shrink:0;
+  color:#fff;
+  transition:transform .2s ease;
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__item details[open] .tafs-faq__icon { transform:rotate(45deg); }
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__answer {
+  padding:0 24px 22px;
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  line-height:22px;
+  color:rgba(255,255,255,.75);
+}
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__item details:not([open]) .tafs-faq__answer { display:none; }
+
+#hs_cos_wrapper_main-module-8 .tafs-faq__answer p { margin:0; }
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-8 .tafs-faq { padding:96px 0; }
+
+  #hs_cos_wrapper_main-module-8 .tafs-faq__wrap { padding:0 32px; }
+}
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-8 .tafs-faq__wrap { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-8 .tafs-faq__title { font-size:30px; }
+
+  #hs_cos_wrapper_main-module-8 .tafs-faq__item summary {
+    font-size:15px;
+    padding:16px 18px;
+  }
+}
+
+
+
+#hs_cos_wrapper_main-module-9 .tafs-cf {
+  background:#f5f7fb;
+  padding:120px 0 90px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__wrap {
+  max-width:1200px;
+  margin-inline:auto;
+  padding:0 30px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta {
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  padding:64px 32px;
+  text-align:center;
+  margin-bottom:80px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-bg {
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-bg img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:blur(2px);
+  transform:scale(1.04);
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-overlay {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  opacity:.65;
+  background:linear-gradient(180deg,rgb(91,171,226) 0%,rgb(24,46,61) 50%,rgb(91,171,226) 100%);
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-inner {
+  position:relative;
+  z-index:2;
+  max-width:800px;
+  margin-inline:auto;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-logo {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  justify-content:center;
+  margin:0 auto 28px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-logo-icon {
+  height:46px;
+  width:auto;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-logo-word {
+  height:46px;
+  width:auto;
+  display:block;
+  filter:brightness(0) invert(1);
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__title {
+  font-family:"Poppins",sans-serif;
+  font-weight:600;
+  font-size:50px;
+  line-height:1.1;
+  margin:0 0 16px;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__sub {
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  line-height:22px;
+  color:rgba(255,255,255,.85);
+  max-width:371px;
+  margin:0 auto 34px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__sub p { margin:0; }
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__btns {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__footer {
+  display:grid;
+  grid-template-columns:380px 1fr;
+  gap:64px;
+  padding-bottom:40px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__brand {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:flex-start;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__logo {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__logo-i {
+  height:38px;
+  width:auto;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__logo-w {
+  height:38px;
+  width:auto;
+  filter:brightness(0);
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-btn {
+  font-size:14px;
+  line-height:20px;
+  padding:8px 18px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__brand-tag {
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  line-height:20px;
+  color:rgba(0,0,0,.7);
+  max-width:280px;
+  margin:0;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cta-btn { margin-top:4px; }
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__legal {
+  margin-top:8px;
+  max-width:360px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__legal p {
+  font-family:"Poppins",sans-serif;
+  font-size:12px;
+  line-height:18px;
+  color:rgba(0,0,0,.5);
+  margin:0 0 10px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__legal p:last-child { margin-bottom:0; }
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__cols {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__col h3 {
+  font-family:"Poppins",sans-serif;
+  font-weight:400;
+  font-size:16px;
+  line-height:22px;
+  color:#000000;
+  margin:0 0 18px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__col ul {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__col a {
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  line-height:20px;
+  color:rgba(0,0,0,.5);
+  text-decoration:none;
+  display:block;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__col li { width:auto; }
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__col a:hover { color:#0099FF; }
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__bottom {
+  padding-top:28px;
+  border-top:1px solid #E3E8EF;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-cf__bottom p {
+  font-family:"Poppins",sans-serif;
+  font-size:13px;
+  color:rgba(0,0,0,.45);
+  margin:0;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 20px;
+  border-radius:666px;
+  font-family:"Poppins",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.4;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-btn--white {
+  background:#fff;
+  color:#000000;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-btn--white:hover { box-shadow:0 8px 24px rgba(0,0,0,.18); }
+
+#hs_cos_wrapper_main-module-9 .tafs-btn--ghost {
+  background:rgba(255,255,255,.001);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-btn--ghost:hover { background:rgba(255,255,255,.12); }
+
+#hs_cos_wrapper_main-module-9 .tafs-btn--soft {
+  background:#5BABE2;
+  color:#fff;
+}
+
+#hs_cos_wrapper_main-module-9 .tafs-btn--soft:hover {
+  background:#0099FF;
+  color:#ffffff;
+}
+
+@media (max-width:1023px) {
+  #hs_cos_wrapper_main-module-9 .tafs-cf__wrap { padding:0 32px; }
+
+  #hs_cos_wrapper_main-module-9 .tafs-cf__footer {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+}
+
+@media (max-width:767px) {
+  #hs_cos_wrapper_main-module-9 .tafs-cf__wrap { padding:0 20px; }
+
+  #hs_cos_wrapper_main-module-9 .tafs-cf__cta { padding:56px 24px; }
+
+  #hs_cos_wrapper_main-module-9 .tafs-cf__title { font-size:32px; }
+
+  #hs_cos_wrapper_main-module-9 .tafs-cf__btns { flex-direction:column; }
+
+  #hs_cos_wrapper_main-module-9 .tafs-btn { width:100%; }
+
+  #hs_cos_wrapper_main-module-9 .tafs-cf__cols {
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  #hs_cos_wrapper_main-module-9 .tafs-cf__col li { width:auto; }
+}
+
+
+</style>
+<style>
+/* =========================================================================
+   1. TOKENS — lifted verbatim from the live tafs-theme
+   ========================================================================= */
+.tafs-pm{
+  --navy:#000927;
+  --navy-2:#0a1b3d;
+  --sky:#5babe2;
+  --blue:#0099ff;
+  --sky-pale:#81dbfc;
+  --tint:#f5f7fb;
+  --tint-2:#eaf1fb;
+  --line:#eceff4;
+  --line-2:#e3e8ef;
+  --ink:#000;
+  --ink-70:rgba(0,0,0,.7);
+  --ink-50:rgba(0,0,0,.5);
+  --grey:#545454;
+
+  --wrap:1140px;
+  --prose:800px;
+
+  --sans:"Poppins",sans-serif;
+  --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+
+  --r-pill:666px;
+  --r-card:16px;
+  --r-lg:22px;
+  --r-sm:8px;
+
+  --sh-card:0 10px 30px rgba(10,27,61,.06);
+  --sh-soft:0 4px 18px rgba(10,27,61,.04);
+  --sh-lift:0 20px 45px rgba(0,9,39,.14);
+}
+
+/* =========================================================================
+   2. RESET / BASE
+   ========================================================================= */
+/* Scoped to .tafs-pm: inside a HubSpot module these would otherwise apply to
+   the whole document and repaint the theme header and footer. */
+.tafs-pm,.tafs-pm *,.tafs-pm *::before,.tafs-pm *::after{box-sizing:border-box}
+.tafs-pm{background:#fff;font-family:"Poppins",sans-serif;color:#000927;-webkit-text-size-adjust:100%}
+.tafs-pm img{max-width:100%}
+/* Reset margins only, and via :where() so the reset carries zero specificity.
+   Written plainly as `.tafs-pm h2` it outranks every single-class component
+   rule below (.tafs-h2, .tafs-card__title, .tafs-hero__title, .tafs-ticks) and
+   flattens their bottom margins to nothing — which is what left every heading
+   sitting hard against its first line of copy. Same trap as the anchor rule.
+   Do NOT set font-family/color here either: that would repaint the white hero
+   / CTA / case-study titles navy. */
+:where(.tafs-pm h1,.tafs-pm h2,.tafs-pm h3,.tafs-pm h4){margin:0}
+:where(.tafs-pm p){margin:0}
+/* :where() strips this to zero specificity so it acts as a true default.
+   Written plainly as `.tafs-pm a` it would outrank every single-class
+   component rule below (.tafs-btn--ghost, .tafs-btn--soft, …) and repaint
+   their text navy. Same trap as the heading rule above. */
+:where(.tafs-pm a){color:inherit}
+:where(.tafs-pm ul){margin:0;padding:0;list-style:none}
+
+.tafs-pm__wrap{max-width:var(--wrap);margin-inline:auto;padding:0}
+@media (max-width:1023px){.tafs-pm__wrap{padding:0 32px}}
+@media (max-width:767px){.tafs-pm__wrap{padding:0 20px}}
+
+/* section rhythm — matches truck-finance (96px standard, 120–130px feature) */
+.tafs-pm__sec{padding:96px 0}
+.tafs-pm__sec--tight{padding:72px 0}
+.tafs-pm__sec--tint{background:var(--tint)}
+.tafs-pm__sec--white{background:#fff}
+@media (max-width:1023px){.tafs-pm__sec{padding:64px 0}.tafs-pm__sec--tight{padding:56px 0}}
+/* Collapse the seam where a white section is followed by the white stats row.
+   Two full section paddings against the same background read as one dead gap,
+   so the stats cards float away from the copy they belong under. Declared
+   after the --tight rule and after its media query so both are outranked. */
+.tafs-pm__sec--flush-b{padding-bottom:0}
+.tafs-pm__sec--flush-t{padding-top:40px}
+@media (max-width:1023px){.tafs-pm__sec--flush-b{padding-bottom:0}.tafs-pm__sec--flush-t{padding-top:32px}}
+
+/* Photographic background band. Same mechanics as .tafs-proc on the live
+   /truck-finance page — opacity .42, anchored to the bottom of the frame, with
+   the section's own background colour fading in over the top and bottom edges
+   so the photo never meets a hard boundary. Fade heights (340/240) and opacity
+   are lifted verbatim; only the fade colour changes to match this section. */
+.tafs-pm__sec--photo{position:relative;overflow:hidden}
+.tafs-pm__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 100%;z-index:0;opacity:.42}
+.tafs-pm__sec--photo::before{content:"";position:absolute;top:0;left:0;right:0;height:340px;
+  z-index:1;pointer-events:none;background:linear-gradient(#fff 0%,rgba(255,255,255,0) 100%)}
+.tafs-pm__sec--photo::after{content:"";position:absolute;bottom:0;left:0;right:0;height:240px;
+  z-index:1;pointer-events:none;background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 100%)}
+.tafs-pm__sec--photo .tafs-pm__wrap{position:relative;z-index:2}
+@media (max-width:767px){
+  .tafs-pm__sec--photo::before{height:200px}
+  .tafs-pm__sec--photo::after{height:160px}
+}
+
+/* shared eyebrow pill */
+.tafs-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-sm);
+  background:var(--sky);color:#fff;font-family:var(--sans);font-size:14px;font-weight:400;margin-bottom:22px}
+
+/* shared headings */
+.tafs-h2{font-family:var(--sans);font-weight:600;font-size:42px;line-height:50px;color:var(--navy);
+  margin:0 0 26px;max-width:var(--prose)}
+.tafs-h3{font-family:var(--sans);font-weight:600;font-size:26px;line-height:1.2;color:var(--ink);margin:0 0 16px}
+@media (max-width:767px){.tafs-h2{font-size:32px;line-height:38px}.tafs-h3{font-size:22px}}
+
+/* shared prose */
+/* Full width: text-only sections run the container (Loom review: "bring the
+   text all the way out if there's not going to be a photo"). A prose block
+   beside an image is still constrained by its grid column. */
+.tafs-prose{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink-70);max-width:none}
+.tafs-prose p{margin:0 0 16px}
+.tafs-prose p:last-child{margin-bottom:0}
+.tafs-prose a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(0,153,255,.28)}
+.tafs-prose a:hover{border-bottom-color:var(--blue)}
+
+/* =========================================================================
+   3. BUTTONS — exact live values
+   ========================================================================= */
+.tafs-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;
+  border-radius:var(--r-pill);font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.4;
+  text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;
+  white-space:nowrap;border:0}
+.tafs-btn:hover{transform:translateY(-1px);text-decoration:none}
+.tafs-btn--soft{background:var(--sky);color:#fff}
+.tafs-btn--soft:hover{background:var(--blue);color:#fff}
+.tafs-btn--white{background:#fff;color:#000;box-shadow:0 2px 10px rgba(10,27,61,.06)}
+.tafs-btn--white:hover{box-shadow:0 6px 18px rgba(10,27,61,.12)}
+.tafs-btn--outline{background:transparent;color:#000;border:1px solid #000}
+.tafs-btn--outline:hover{background:rgba(0,0,0,.05)}
+.tafs-btn--ghost{background:rgba(255,255,255,0);color:#fff;border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tafs-btn--ghost:hover{background:rgba(255,255,255,.1)}
+.tafs-btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:767px){.tafs-btns{flex-direction:column}.tafs-btns .tafs-btn{width:100%}}
+
+/* =========================================================================
+   4. IMAGE PLACEHOLDER — remove once real assets land
+   ========================================================================= */
+.tafs-ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:20px;border-radius:var(--r-lg);border:1px dashed #c3d3e8;
+  background:
+    repeating-linear-gradient(135deg,rgba(91,171,226,.05) 0 14px,rgba(91,171,226,0) 14px 28px),
+    linear-gradient(135deg,var(--tint-2),var(--tint) 55%,var(--line-2));
+  color:#5b7397;font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;line-height:1.6}
+.tafs-ph--dark{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.6);border-radius:0;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 16px,rgba(255,255,255,0) 16px 32px),
+    linear-gradient(135deg,#04122e,#0a1b3d 45%,#123255)}
+.tafs-ph span{display:block;max-width:340px}
+.tafs-ph em{display:block;font-style:normal;font-weight:400;letter-spacing:.02em;text-transform:none;
+  font-size:12px;opacity:.75;margin-top:6px}
+
+/* =========================================================================
+   6. HERO — tafs-hero, dark image variant (matches /truck-finance)
+   ========================================================================= */
+.tafs-hero{position:relative;min-height:100vh;display:flex;overflow:hidden;isolation:isolate}
+.tafs-hero__media{position:absolute;inset:0;z-index:0}
+.tafs-hero__media img,.tafs-hero__media .tafs-ph{width:100%;height:100%;object-fit:cover}
+/* Fallback only — the live value is applied inline on the element, mirroring
+   how the tafs-theme hero does it. Keep both in sync. */
+.tafs-hero__overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.5)}
+.tafs-hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tafs-hero__inner{position:relative;z-index:2;width:100%;max-width:var(--wrap);margin-inline:auto;
+  padding:0 64px;display:grid;grid-template-columns:1fr 512px;align-items:center;gap:60px}
+@media (min-width:1024px){.tafs-hero__inner:has(.tafs-hero__widget){padding-inline:0}}
+.tafs-hero__content{max-width:568px}
+.tafs-hero__crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;
+  font-family:var(--sans);font-size:13px;color:rgba(255,255,255,.62)}
+.tafs-hero__crumbs a{color:rgba(255,255,255,.82);text-decoration:none}
+.tafs-hero__crumbs a:hover{color:#fff;text-decoration:underline}
+.tafs-hero__crumbs span[aria-current]{color:#fff}
+.tafs-hero__tag{display:inline-flex;align-items:center;padding:6px 14px;margin-bottom:24px;
+  border-radius:80px;background:rgba(0,0,0,.09);border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  font-family:var(--sans);font-size:14px;font-weight:400;color:#fff}
+.tafs-hero__title{font-family:var(--sans);font-weight:600;font-size:50px;line-height:55px;color:#fff;margin:0 0 24px}
+.tafs-hero__lede{font-family:var(--sans);font-size:19px;line-height:28px;color:#fff;margin:0 0 24px;max-width:568px}
+.tafs-hero__sub{max-width:568px;margin-bottom:40px}
+.tafs-hero__sub p{margin:0 0 14px;font-family:var(--sans);font-size:16px;font-weight:400;line-height:22.4px;
+  color:rgba(255,255,255,.85)}
+.tafs-hero__sub p:last-child{margin-bottom:0}
+.tafs-hero__cta{display:flex;flex-wrap:wrap;gap:18px}
+.tafs-hero__cta .tafs-btn--white{background:#fff;color:#000;box-shadow:none}
+.tafs-hero__cta .tafs-btn--white:hover{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.tafs-hero__widget{width:512px;max-width:100%;border-radius:20px;overflow:hidden;background:#fff;
+  box-shadow:0 18px 55px rgba(0,9,39,.16)}
+.tafs-hero__iframe{display:block;width:100%;border:0;height:min(620px,calc(100vh - 130px))}
+.tafs-hero__widget .tafs-ph{border-radius:0;min-height:520px}
+@media (max-width:1023px){
+  .tafs-hero{min-height:720px;padding-block:120px 64px}
+  .tafs-hero__inner{grid-template-columns:1fr;padding:0 32px}
+  .tafs-hero__widget{width:min(512px,100%);margin-top:20px}
+}
+@media (max-width:767px){
+  .tafs-hero{min-height:0;padding-block:110px 56px}
+  .tafs-hero__inner{padding:0 20px}
+  .tafs-hero__title{font-size:36px;line-height:40px}
+  .tafs-hero__lede{font-size:17px;line-height:25px}
+  .tafs-hero__cta{flex-direction:column;align-items:stretch;width:100%}
+  .tafs-hero__cta .tafs-btn{width:100%}
+}
+
+/* =========================================================================
+   7. SPLIT — prose + media, alternating
+   ========================================================================= */
+.tafs-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.tafs-split--rev .tafs-split__media{order:-1}
+/* Top-align both columns. Use when the right column is a card tied to the
+   heading on the left — centring makes it drift away from what it belongs to. */
+.tafs-split--top{align-items:start}
+.tafs-split__media{border-radius:var(--r-lg);overflow:hidden}
+/* Real images keep their own aspect ratio — forcing 4:3 + cover would crop the
+   sides off a side-profile truck shot. Placeholders keep a fixed box so the
+   layout stays stable before assets land. */
+.tafs-split__media img{width:100%;height:auto;display:block}
+.tafs-split__media .tafs-ph{width:100%;display:block;aspect-ratio:4/3}
+
+/* --match: the media column stretches to the full height of the text column
+   instead of sitting at its natural ratio. Requires object-fit:cover, so the
+   image is cropped to fill — use it with shots that survive a tight crop
+   (close-ups), not ones that need their full width (side profiles). */
+.tafs-split--match{align-items:stretch}
+/* Centre the copy against the full-height image rather than letting it sit at
+   the top of a tall column (Loom review: "drop that down to the middle"). */
+.tafs-split--match > :not(.tafs-split__media){display:flex;flex-direction:column;justify-content:center}
+.tafs-split--match .tafs-split__media img{height:100%;object-fit:cover}
+@media (max-width:1023px){
+  /* Stacked: no text column to match, so fall back to a sane fixed frame. */
+  .tafs-split--match .tafs-split__media img{height:auto;aspect-ratio:4/3}
+}
+.tafs-split .tafs-prose{max-width:none}
+@media (max-width:1023px){
+  .tafs-split{grid-template-columns:1fr;gap:32px}
+  .tafs-split--rev .tafs-split__media{order:0}
+}
+
+/* =========================================================================
+   8. TICK LIST — asset types, documents, lender criteria
+   ========================================================================= */
+.tafs-ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:14px}
+.tafs-ticks--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tafs-ticks li{display:flex;align-items:flex-start;gap:11px;font-family:var(--sans);font-size:16px;
+  line-height:1.45;color:var(--ink-70)}
+.tafs-ticks svg{flex:0 0 auto;width:19px;height:19px;margin-top:2px;color:var(--sky)}
+@media (max-width:767px){.tafs-ticks,.tafs-ticks--3{grid-template-columns:1fr}}
+
+/* boxed variant used inside cards */
+.tafs-ticks--boxed{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);
+  padding:38px;gap:18px 32px;margin-top:14px;grid-template-columns:1fr}
+/* Single column: at two columns each cell was 218px and the longer items broke
+   onto a second line (Loom review: "make them into 1 line"). */
+@media (max-width:767px){.tafs-ticks--boxed{grid-template-columns:1fr;padding:26px}}
+
+/* =========================================================================
+   9. CARD GRIDS — 2up / 3up / 4up / 6up
+   ========================================================================= */
+.tafs-grid{display:grid;gap:20px}
+.tafs-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tafs-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tafs-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1023px){
+  .tafs-grid--3,.tafs-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .tafs-grid--2,.tafs-grid--3,.tafs-grid--4{grid-template-columns:1fr}
+}
+
+.tafs-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:32px}
+.tafs-card__ico{width:38px;height:38px;border-radius:10px;background:var(--tint-2);color:var(--sky);
+  display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.tafs-card__ico svg{width:20px;height:20px}
+.tafs-card__title{font-family:var(--ui);font-weight:600;font-size:18px;line-height:25px;color:#000;margin:0 0 14px}
+.tafs-card__desc{font-family:var(--sans);font-weight:400;font-size:15px;line-height:22px;color:var(--ink-70);margin:0}
+.tafs-card__desc + .tafs-card__desc{margin-top:12px}
+/* standalone cross-link, dropped onto its own line under the card copy */
+.tafs-card__link{margin:16px 0 0;font-family:var(--sans);font-size:15px;line-height:22px;font-weight:600}
+.tafs-card__link a{color:var(--blue);text-decoration:none}
+.tafs-card__link a:hover{text-decoration:underline}
+
+/* larger "two paths" cards */
+.tafs-card--lg{padding:36px;border-radius:18px;box-shadow:var(--sh-soft)}
+.tafs-card--lg .tafs-card__title{font-family:var(--sans);font-weight:600;font-size:26px;line-height:1.2;
+  color:var(--navy);margin-bottom:20px}
+.tafs-card--lg .tafs-card__desc{font-size:16px;line-height:1.6}
+@media (max-width:767px){.tafs-card--lg{padding:26px}}
+
+/* stat value inside "why TAFS" cards */
+.tafs-card__stat{display:block;font-family:var(--sans);font-weight:600;font-size:30px;line-height:1;
+  color:var(--sky);margin:0 0 14px}
+
+/* =========================================================================
+   10. STATS ROW — tafs-stats, template-fixed
+   ========================================================================= */
+.tafs-stats__row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.tafs-stats__item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;
+  box-shadow:var(--sh-soft);height:100%}
+.tafs-stats__value{display:block;font-family:var(--sans);font-weight:600;font-size:32px;line-height:1;
+  color:var(--sky);margin:0 0 10px}
+.tafs-stats__label{font-family:var(--sans);font-size:16px;line-height:1.35;color:var(--ink-70)}
+@media (max-width:1023px){.tafs-stats__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.tafs-stats__row{grid-template-columns:1fr}.tafs-stats__value{font-size:28px}}
+
+/* =========================================================================
+   11. CASE STUDY
+   ========================================================================= */
+.tafs-case{position:relative;border-radius:20px;overflow:hidden;background:var(--navy);color:#fff;
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch}
+.tafs-case__body{padding:56px;position:relative;z-index:2}
+.tafs-case__media{position:relative;min-height:340px}
+.tafs-case__media img,.tafs-case__media .tafs-ph{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;border-radius:0}
+.tafs-case__eyebrow{display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.14);color:#fff;font-family:var(--sans);font-size:13px;margin-bottom:20px}
+.tafs-case__title{font-family:var(--sans);font-weight:600;font-size:34px;line-height:1.18;color:#fff;margin:0 0 24px}
+.tafs-case__body p{font-family:var(--sans);font-size:16px;line-height:1.6;color:rgba(255,255,255,.78);margin:0 0 14px}
+.tafs-case__body p:last-child{margin-bottom:0}
+.tafs-case__facts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.tafs-case__fact{display:inline-flex;align-items:center;padding:8px 14px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  font-family:var(--sans);font-size:14px;color:#fff}
+@media (max-width:1023px){
+  .tafs-case{grid-template-columns:1fr}
+  .tafs-case__media{min-height:240px;order:-1}
+  .tafs-case__body{padding:36px}
+}
+@media (max-width:767px){.tafs-case__body{padding:28px}.tafs-case__title{font-size:26px}}
+
+/* =========================================================================
+   12. PROCESS — tafs-proc
+   ========================================================================= */
+.tafs-proc{position:relative;background:var(--tint);padding:120px 0 100px;overflow:hidden}
+.tafs-proc__head{max-width:var(--prose);margin:0 0 48px}
+.tafs-proc__steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tafs-proc__step{background:#fff;border-radius:var(--r-card);padding:32px;box-shadow:var(--sh-card)}
+.tafs-proc__step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.tafs-proc__num{font-family:var(--sans);font-size:16px;line-height:22px;color:rgba(173,173,173,.7)}
+.tafs-proc__ico svg{width:22px;height:22px;display:block;color:var(--sky)}
+.tafs-proc__step-title{font-family:var(--sans);font-weight:600;font-size:22px;line-height:1.25;color:#000;margin:0 0 16px}
+.tafs-proc__step-desc{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--ink-70);margin:0}
+.tafs-proc__cta{margin-top:40px}
+@media (max-width:1023px){
+  .tafs-proc{padding:80px 0}
+  .tafs-proc__steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){.tafs-proc__steps{grid-template-columns:1fr}}
+
+/* =========================================================================
+   13. LENDER MARQUEE — tafs-ps
+   ========================================================================= */
+.tafs-ps{background:var(--tint);padding:0 0 8px}
+.tafs-ps__inner{max-width:var(--wrap);margin:0 auto;padding-inline:30px;display:flex;flex-direction:column;gap:22px}
+.tafs-ps__label{font-family:var(--sans);font-size:16px;color:var(--ink-70);margin:0;align-self:flex-start;white-space:nowrap}
+.tafs-ps__marquee{width:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.tafs-ps__track{display:flex;gap:56px;width:max-content;align-items:center;animation:tafs-ps-scroll 130s linear infinite}
+.tafs-ps__track img{height:50px;width:auto;opacity:.85;flex:0 0 auto;filter:grayscale(.15)}
+@keyframes tafs-ps-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tafs-ps__track{animation:none}}
+
+/* =========================================================================
+   14. FAQ — tafs-faq
+   ========================================================================= */
+.tafs-faq{background:var(--tint);padding:120px 0 140px}
+.tafs-faq__head{margin-bottom:56px;max-width:var(--wrap)}
+.tafs-faq__list{display:flex;flex-direction:column;gap:10px}
+.tafs-faq__item details{background:var(--sky);border-radius:14px;overflow:hidden}
+.tafs-faq__item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px;
+  cursor:pointer;list-style:none;font-family:var(--ui);font-weight:500;font-size:20px;line-height:24px;color:#fff}
+.tafs-faq__item summary>span{flex:1}
+.tafs-faq__item summary::-webkit-details-marker{display:none}
+.tafs-faq__icon{flex-shrink:0;color:#fff;transition:transform .2s}
+.tafs-faq__item details[open] .tafs-faq__icon{transform:rotate(45deg)}
+.tafs-faq__answer{padding:0 24px 22px;font-family:var(--sans);font-size:16px;line-height:24px;color:rgba(255,255,255,.78)}
+.tafs-faq__item details:not([open]) .tafs-faq__answer{display:none}
+.tafs-faq__answer p{margin:0}
+.tafs-faq__rel{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--sans);
+  font-size:14px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:1px}
+.tafs-faq__rel:hover{border-bottom-color:#fff}
+@media (max-width:1023px){.tafs-faq{padding:96px 0}}
+@media (max-width:767px){
+  .tafs-faq__title{font-size:30px}
+  .tafs-faq__item summary{font-size:16px;padding:18px}
+  .tafs-faq__answer{padding:0 18px 18px}
+}
+
+/* =========================================================================
+   15. RELATED PAGES
+   ========================================================================= */
+.tafs-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tafs-rel__card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r-card);padding:26px;text-decoration:none;transition:box-shadow .18s,transform .18s,border-color .18s}
+.tafs-rel__card:hover{box-shadow:var(--sh-card);transform:translateY(-2px);border-color:#d7e3f2}
+.tafs-rel__title{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:600;font-size:18px;
+  line-height:25px;color:var(--navy);margin:0 0 8px}
+.tafs-rel__title svg{width:16px;height:16px;color:var(--sky);transition:transform .18s}
+.tafs-rel__card:hover .tafs-rel__title svg{transform:translateX(3px)}
+.tafs-rel__desc{font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink-70);margin:0}
+@media (max-width:1023px){.tafs-rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.tafs-rel{grid-template-columns:1fr}}
+
+/* =========================================================================
+   17. TEMPORARY - sibling pages not published yet
+   Every link below points at a /truck-finance/... page that does not exist.
+   As each one goes live, delete its data-unpublished="true" attribute in the
+   HTML pane. Once all are live, delete this whole block.
+   ========================================================================= */
+.tafs-pm [data-unpublished]{display:none}
+/* 6 of the 7 related tiles are dead, so the section is hidden whole - a single
+   tile under "More truck finance options" reads as broken. */
+.tafs-pm .tafs-rel__section{display:none}
+
+/* Inline links inside body copy must NOT be hidden: display:none deletes the
+   words mid-sentence, leaving a dangling full stop. Degrade to plain text
+   instead so the prose still reads correctly. Specificity (0,3,1) beats the
+   blanket rule above.
+   This must cover every element that carries running sentences, not just
+   .tafs-prose: card descriptions and case-study paragraphs do too, and an
+   inline link there breaks the same way ("A [new truck] can offer ..." ->
+   "A  can offer ..."). Standalone CTA links stay hidden because they sit on
+   .tafs-card__link / .tafs-faq__rel, which are not listed here. */
+.tafs-pm .tafs-prose a[data-unpublished],
+.tafs-pm .tafs-card__desc a[data-unpublished],
+.tafs-pm .tafs-case__body a[data-unpublished]{display:inline;color:inherit;border-bottom:0;
+  text-decoration:none;pointer-events:none}
+
+
+/* =========================================================================
+   19. SPECIFICITY GUARD  — do not remove
+   The resets in section 2 are wrapped in :where() so they carry zero
+   specificity. If that wrapper is ever stripped or unsupported (HubSpot's CSS
+   processing has been observed doing this), `:where(.tafs-pm h1)` degrades to
+   `.tafs-pm h1` at (0,1,1), which outranks every single-class component rule
+   at (0,1,0) and flattens its margins — the hero title and lede collapse onto
+   the text beneath them, while `.tafs-hero__sub p` (0,1,1, declared later)
+   survives. That asymmetry is the fingerprint of this fault.
+   These rules restate the component margins at (0,2,0) so they win either way.
+   Values are identical to the originals; nothing here changes the design.
+   ========================================================================= */
+.tafs-pm .tafs-hero__title{margin:0 0 24px}
+.tafs-pm .tafs-hero__lede{margin:0 0 24px}
+.tafs-pm .tafs-hero__sub{margin-bottom:40px}
+.tafs-pm .tafs-hero__sub p{margin:0 0 14px}
+.tafs-pm .tafs-hero__sub p:last-child{margin-bottom:0}
+.tafs-pm .tafs-h2{margin:0 0 26px}
+/* .tafs-h2 shipped capped at --prose (800px), which is a sensible measure for
+   running COPY but wrong for a heading: 33 of the 43 full-width section
+   headings in this page set are wider than 800px at 42px Poppins 600, so
+   nearly every one broke onto a second line. Headings are scanned, not read
+   line by line, so they get the full --wrap container instead.
+   Measured: lifting the cap puts 31 of those 33 on one line. The only two
+   still wrapping are long sentence-style headings that exceed even 1140px
+   ("A crane truck can replace more than one piece of equipment on site" at
+   1451px, "The right finance structure depends on how the tipper earns its
+   keep" at 1455px) - those wrap more evenly at 1140 than they did at 800.
+   An h2 inside a split column is unaffected: that column is ~550px, so the
+   column width governs and the heading still wraps as intended.
+   Specificity (0,2,0) beats the bare .tafs-h2 rule at (0,1,0). */
+.tafs-pm .tafs-h2{max-width:var(--wrap)}
+/* A heading that still overruns the container even uncapped can carry a <br>
+   to choose its own break point rather than orphaning the last word. That
+   break is desktop-only: below 1024px the container is far narrower and the
+   heading must be free to wrap wherever it needs to, so the <br> is removed.
+   Harmless on headings that contain no <br>. */
+@media (max-width:1023px){.tafs-pm .tafs-h2 br{display:none}}
+/* The TAFS Process band is capped twice over: the head block is --prose as
+   well as the h2 inside it, so widening only the heading leaves it trapped
+   in an 800px parent. The head holds just the pill and the heading - no
+   running copy - so widening it costs no readability. */
+.tafs-pm .tafs-proc__head{max-width:var(--wrap)}
+.tafs-pm .tafs-h3{margin:0 0 16px}
+.tafs-pm .tafs-prose p{margin:0 0 16px}
+.tafs-pm .tafs-prose p:last-child{margin-bottom:0}
+.tafs-pm .tafs-card__title{margin:0 0 14px}
+.tafs-pm .tafs-card__desc{margin:0}
+.tafs-pm .tafs-card__desc + .tafs-card__desc{margin-top:12px}
+.tafs-pm .tafs-card__link{margin:16px 0 0}
+.tafs-pm .tafs-case__title{margin:0 0 24px}
+.tafs-pm .tafs-case__body p{margin:0 0 14px}
+.tafs-pm .tafs-case__body p:last-child{margin-bottom:0}
+.tafs-pm .tafs-proc__step-title{margin:0 0 16px}
+.tafs-pm .tafs-proc__step-desc{margin:0}
+.tafs-pm .tafs-faq__answer p{margin:0}
+/* The boxed variant must be restated too: a bare `.tafs-pm .tafs-ticks`
+   at (0,2,0) outranks `.tafs-ticks--boxed` at (0,1,0) and strips the
+   box's 38px internal padding, leaving the ticks flush to the border. */
+.tafs-pm .tafs-ticks{margin:14px 0 0;padding:0;list-style:none}
+.tafs-pm .tafs-ticks--boxed{padding:38px;margin-top:14px}
+/* Modifier rules that refine a guarded class sit at the SAME specificity
+   (0,2,0) but earlier in the file, so the guard above would otherwise win and
+   flatten them. Restated at (0,3,0). Same trap as .tafs-ticks--boxed. */
+.tafs-pm .tafs-card--lg .tafs-card__title{margin-bottom:20px}
+/* Element-level classes the guard above did not cover. Without these, a
+   stripped :where() lets `.tafs-pm ul`/`.tafs-pm h3` (0,1,1) beat them. */
+.tafs-pm .tafs-rel__title{margin:0 0 8px}
+.tafs-pm .tafs-rel__desc{margin:0}
+.tafs-pm .tafs-case__facts{margin:24px 0 0;padding:0;list-style:none}
+.tafs-pm .tafs-ps__label{margin:0}
+.tafs-pm .tafs-proc__steps,.tafs-pm .tafs-faq__list,.tafs-pm .tafs-stats__row{margin:0;padding:0;list-style:none}
+
+/* =========================================================================
+   20. EQUAL-HEIGHT SPLIT  — tafs-split--even
+   tafs-split--top aligns both columns to the top, so a boxed list that is
+   shorter than the prose beside it finishes early and leaves the section
+   looking lopsided. Adding --even stretches the boxed list to the full
+   height of the taller column so both finish level. Opt-in per section:
+   it is only wanted where the right column is a box, not a photo.
+   ========================================================================= */
+.tafs-pm .tafs-split--even{align-items:stretch}
+.tafs-pm .tafs-split--even > div{display:flex;flex-direction:column}
+.tafs-pm .tafs-split--even .tafs-ticks--boxed{flex:1 1 auto}
+@media (max-width:1023px){
+  .tafs-pm .tafs-split--even{align-items:start}
+  .tafs-pm .tafs-split--even .tafs-ticks--boxed{flex:0 1 auto}
+}
+
+/* tafs-split--match turns the copy column into a flex column, which makes
+   every child a flex item and stretches the inline-flex pill to the full
+   column width. Block children (h2, .tafs-prose) should still stretch, so
+   pull only the pill back to its natural width. Same applies to --even. */
+.tafs-pm .tafs-split--match .tafs-pill,
+.tafs-pm .tafs-split--even .tafs-pill{align-self:flex-start}
+
+</style>
+<style>
+/* =========================================================================
+   SELF-CONTAINED: tokens + base + buttons.
+   This module is pasted on its own, so it cannot rely on the page module's
+   CSS pane being present. Duplicated rules are identical to the page
+   module's, so whichever loads second is a no-op.
+   ========================================================================= */
+.tafs-pm{
+  --navy:#000927;
+  --navy-2:#0a1b3d;
+  --sky:#5babe2;
+  --blue:#0099ff;
+  --sky-pale:#81dbfc;
+  --tint:#f5f7fb;
+  --tint-2:#eaf1fb;
+  --line:#eceff4;
+  --line-2:#e3e8ef;
+  --ink:#000;
+  --ink-70:rgba(0,0,0,.7);
+  --ink-50:rgba(0,0,0,.5);
+  --grey:#545454;
+
+  --wrap:1140px;
+  --prose:800px;
+
+  --sans:"Poppins",sans-serif;
+  --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+
+  --r-pill:666px;
+  --r-card:16px;
+  --r-lg:22px;
+  --r-sm:8px;
+
+  --sh-card:0 10px 30px rgba(10,27,61,.06);
+  --sh-soft:0 4px 18px rgba(10,27,61,.04);
+  --sh-lift:0 20px 45px rgba(0,9,39,.14);
+
+/* Scoped to .tafs-pm: inside a HubSpot module these would otherwise apply to
+   the whole document and repaint the theme header and footer. */
+.tafs-pm,.tafs-pm *,.tafs-pm *::before,.tafs-pm *::after{box-sizing:border-box}
+.tafs-pm{background:#fff;font-family:"Poppins",sans-serif;color:#000927;-webkit-text-size-adjust:100%}
+.tafs-pm img{max-width:100%}
+/* Reset margins only, and via :where() so the reset carries zero specificity.
+   Written plainly as `.tafs-pm h2` it outranks every single-class component
+   rule below (.tafs-h2, .tafs-card__title, .tafs-hero__title, .tafs-ticks) and
+   flattens their bottom margins to nothing — which is what left every heading
+   sitting hard against its first line of copy. Same trap as the anchor rule.
+   Do NOT set font-family/color here either: that would repaint the white hero
+   / CTA / case-study titles navy. */
+:where(.tafs-pm h1,.tafs-pm h2,.tafs-pm h3,.tafs-pm h4){margin:0}
+:where(.tafs-pm p){margin:0}
+/* :where() strips this to zero specificity so it acts as a true default.
+   Written plainly as `.tafs-pm a` it would outrank every single-class
+   component rule below (.tafs-btn--ghost, .tafs-btn--soft, …) and repaint
+   their text navy. Same trap as the heading rule above. */
+:where(.tafs-pm a){color:inherit}
+
+.tafs-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;
+  border-radius:var(--r-pill);font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.4;
+  text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;
+  white-space:nowrap;border:0}
+.tafs-btn:hover{transform:translateY(-1px);text-decoration:none}
+.tafs-btn--soft{background:var(--sky);color:#fff}
+.tafs-btn--soft:hover{background:var(--blue);color:#fff}
+.tafs-btn--white{background:#fff;color:#000;box-shadow:0 2px 10px rgba(10,27,61,.06)}
+.tafs-btn--white:hover{box-shadow:0 6px 18px rgba(10,27,61,.12)}
+.tafs-btn--outline{background:transparent;color:#000;border:1px solid #000}
+.tafs-btn--outline:hover{background:rgba(0,0,0,.05)}
+.tafs-btn--ghost{background:rgba(255,255,255,0);color:#fff;border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tafs-btn--ghost:hover{background:rgba(255,255,255,.1)}
+.tafs-btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:767px){.tafs-btns{flex-direction:column}.tafs-btns .tafs-btn{width:100%}}
+
+/* Closing CTA band — paste into the CTA module's CSS pane. */
+/* =========================================================================
+   18. CLOSING CTA BAND
+   The band now ships inside the module (Loom review: "I'd pop this box into
+   the last one we looked at"), so its styles must live here — they were
+   previously theme-side only, and a module carrying this markup without them
+   renders unstyled.
+   NOTE: padding-bottom is 0 because the theme footer follows immediately; the
+   band's own margin-bottom supplies the gap. If your theme already renders a
+   CTA band, remove the band from the module rather than duplicating it.
+   ========================================================================= */
+.tafs-cf{background:var(--tint);padding:72px 0 0}
+.tafs-cf__wrap{max-width:1200px;margin-inline:auto;padding:0 30px}
+.tafs-cf__cta{position:relative;border-radius:var(--r-card);overflow:hidden;padding:64px 32px;
+  text-align:center;margin-bottom:80px}
+.tafs-cf__cta-bg{position:absolute;inset:0;z-index:0}
+.tafs-cf__cta-bg img{width:100%;height:100%;object-fit:cover;border-radius:0;
+  filter:blur(2px);transform:scale(1.04)}
+.tafs-cf__cta-overlay{position:absolute;inset:0;z-index:1;opacity:.65;
+  background:linear-gradient(#5babe2 0%,#182e3d 50%,#5babe2 100%)}
+.tafs-cf__cta-inner{position:relative;z-index:2;max-width:var(--prose);margin-inline:auto;color:#fff}
+.tafs-cf__cta-logo{display:inline-flex;align-items:center;gap:7px;justify-content:center;margin:0 auto 28px}
+.tafs-cf__cta-logo img{height:46px;width:auto;display:block}
+.tafs-cf__cta-logo img:last-child{filter:brightness(0) invert(1)}
+.tafs-cf__title{font-family:var(--sans);font-weight:600;font-size:50px;line-height:1.1;margin:0 0 16px;color:#fff}
+.tafs-cf__sub{font-family:var(--sans);font-size:16px;line-height:24px;color:rgba(255,255,255,.87);
+  max-width:520px;margin:0 auto 34px}
+.tafs-cf__sub p{margin:0 0 8px}
+.tafs-cf__sub p:last-child{margin-bottom:0}
+.tafs-cf__btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.tafs-cf__btns .tafs-btn--white{background:#fff;color:#000;box-shadow:none}
+.tafs-cf__btns .tafs-btn--white:hover{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media (max-width:1023px){.tafs-cf__wrap{padding:0 32px}}
+@media (max-width:767px){
+  .tafs-cf__wrap{padding:0 20px}
+  .tafs-cf__cta{padding:56px 24px;margin-bottom:56px}
+  .tafs-cf__title{font-size:32px}
+  .tafs-cf__btns{flex-direction:column}
+  .tafs-cf__btns .tafs-btn{width:100%}
+}
+
+/* =========================================================================
+   SPECIFICITY GUARD — same reasoning as section 19 of the page module CSS.
+   If :where() is stripped, the reset above degrades to (0,1,1) and outranks
+   these single-class rules. Restated at (0,2,0); values unchanged.
+   ========================================================================= */
+.tafs-pm .tafs-cf__title{margin:0 0 16px}
+.tafs-pm .tafs-cf__sub{margin:0 auto 34px}
+.tafs-pm .tafs-cf__sub p{margin:0 0 8px}
+.tafs-pm .tafs-cf__sub p:last-child{margin-bottom:0}
+
+</style>
+<!-- =====================================================================
+     PAGE DETAILS - set these in HubSpot page settings
+     URL:              /business-vehicle-finance/ute-finance
+     Page title:       Ute Finance Australia | Business Ute Finance | TAFS
+     Meta description: Ute finance for Australian businesses. Finance new or used work utes with access to 80+ lenders and specialised asset finance brokers at TAFS.
+     Built from the machinery finance pages; CSS above is unchanged.
+     ===================================================================== -->
+<div class="tafs-pm">
+
+<!-- =====================================================================
+     MODULE — HERO
+     Breadcrumb and parent link point at /business-vehicle-finance.
+     ===================================================================== -->
+<section class="tafs-hero">
+  <div class="tafs-hero__media">
+    <img class="tafs-hero__video"
+         src="https://22064565.fs1.hubspotusercontent-ap1.net/hubfs/22064565/Denise/Red%20Off-Road%20Forklift%20in%20Rocky%20Field.png"
+         alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="tafs-hero__overlay" style="background:rgba(0,0,0,0.5);"></div>
+
+  <div class="tafs-hero__inner">
+    <div class="tafs-hero__content">
+      <nav class="tafs-hero__crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/business-vehicle-finance">Business Vehicle Finance</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Ute Finance</span>
+      </nav>
+
+      <span class="tafs-hero__tag">Trusted by 3000+ clients</span>
+      <h1 class="tafs-hero__title">Ute Finance</h1>
+      <p class="tafs-hero__lede">Finance your next work ute with a team that understands business vehicles.</p>
+
+      <div class="tafs-hero__sub">
+        <p>A new dual cab for the business, a replacement ute for the job site or another vehicle for your team. We'll help structure finance around your business and the ute you're buying.</p>
+        <p>TAFS works with Australian businesses purchasing new and used work utes, with access to more than 80 lenders.</p>
+        <p>Whether you're buying through a dealership, private seller or auction, our team can help you explore suitable finance options.</p>
+      </div>
+
+      <div class="tafs-hero__cta">
+        <a class="tafs-btn tafs-btn--white" href="#quote">Get a Finance Quote</a>
+        <a class="tafs-btn tafs-btn--ghost" href="/calculator">Calculate Repayments</a>
+      </div>
+    </div>
+
+    <div class="tafs-hero__widget" id="quote">
+      <iframe class="tafs-hero__iframe" src="https://d1yg14bpn39rna.cloudfront.net/" allow="camera; microphone" loading="lazy" title="Start your finance application"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — INTRO: Ute finance for Australian businesses
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--match">
+      <div>
+        <span class="tafs-pill">Ute Finance</span>
+        <h2 class="tafs-h2">Ute finance for Australian businesses</h2>
+        <div class="tafs-prose">
+          <p>Ute finance is commercial vehicle finance used to purchase a ute for business purposes.</p>
+          <p>It can help sole traders, tradespeople, construction businesses, agricultural operators and other Australian businesses purchase new or used utes.</p>
+          <p>Businesses commonly use ute finance to purchase vehicles for transporting tools, equipment, materials and staff between jobs.</p>
+          <p>The finance available depends on the business, vehicle, purchase price and strength of the overall application.</p>
+          <p>TAFS reviews these factors before approaching suitable lenders. See the full range of <a href="https://assetfinanceshop.com.au/business-vehicle-finance">business vehicle finance options</a>.</p>
+        </div>
+      </div>
+      <div class="tafs-split__media">
+        <img src="https://22064565.fs1.hubspotusercontent-ap1.net/hubfs/22064565/Denise/Cobalt%20Chrome%20Truck%20on%20Dusty%20Road.png"
+             alt="Cobalt chrome truck on a dusty road" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Financing a work ute isn't the same as buying a personal car
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Financing a work ute isn't the same as buying a personal car</h2>
+        <div class="tafs-prose">
+          <p>A work ute can be an important part of daily business operations.</p>
+          <p>For a tradesperson, it may carry tools and equipment between sites. For a civil contractor, it may be used for site visits, towing and transporting materials.</p>
+          <p>Lenders can consider how the vehicle will be used, alongside the financial position of the business.</p>
+          <p>The ute itself also matters.</p>
+          <p>A new dual cab purchased through a dealer can present differently from an older ute with significant kilometres and specialised modifications.</p>
+          <p>TAFS reviews the vehicle and business before recommending suitable finance options.</p>
+        </div>
+      </div>
+      <div>
+        <p class="tafs-prose" style="margin-bottom:16px"><strong>A lender may assess:</strong></p>
+        <ul class="tafs-ticks tafs-ticks--boxed">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Make and model</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Manufacturing year</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kilometres travelled</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Purchase price</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Overall condition</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Intended business use</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vehicle modifications</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Expected remaining working life</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — What utes can be financed?
+     Nine items across three columns fills three full rows.
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white tafs-pm__sec--flush-b">
+  <div class="tafs-pm__wrap">
+    <h2 class="tafs-h2">What utes can be financed?</h2>
+    <div class="tafs-prose" style="margin-bottom:28px">
+      <p>TAFS can arrange finance for a broad range of eligible business utes, including:</p>
+    </div>
+
+    <ul class="tafs-ticks tafs-ticks--3">
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Dual cab utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Single cab utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra cab utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4x2 utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4x4 utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cab chassis utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tray-back utes</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Utes fitted with approved work accessories</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>New and used work utes</li>
+    </ul>
+
+    <div class="tafs-prose" style="margin-top:28px">
+      <p>We can also finance additional vehicles for business fleets. The vehicle must meet the selected lender's requirements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — STATS  (template-fixed across all product pages)
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tight tafs-pm__sec--white tafs-pm__sec--flush-t">
+  <div class="tafs-pm__wrap">
+    <ul class="tafs-stats__row">
+      <li><div class="tafs-stats__item"><span class="tafs-stats__value">15,000+</span><span class="tafs-stats__label">Assets Financed And Businesses Helped</span></div></li>
+      <li><div class="tafs-stats__item"><span class="tafs-stats__value">$350M+</span><span class="tafs-stats__label">Total Business Funding</span></div></li>
+      <li><div class="tafs-stats__item"><span class="tafs-stats__value">80+</span><span class="tafs-stats__label">Lenders To Compare</span></div></li>
+      <li><div class="tafs-stats__item"><span class="tafs-stats__value">30+</span><span class="tafs-stats__label">Years Of Business Experience</span></div></li>
+      <li><div class="tafs-stats__item"><span class="tafs-stats__value">93%</span><span class="tafs-stats__label">Client Success Rate</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Ute finance by type: dual cab / single cab / 4x4
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+
+    <div class="tafs-grid tafs-grid--3">
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Dual cab ute finance</h2>
+        <p class="tafs-card__desc">Dual cab utes are commonly used by Australian businesses requiring a vehicle that can transport workers, tools and equipment.</p>
+        <p class="tafs-card__desc"><strong>They may be used by:</strong></p>
+        <ul class="tafs-ticks" style="grid-template-columns:1fr 1fr;margin:4px 0 18px">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Builders</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Electricians</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Plumbers</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Civil contractors</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Landscapers</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agricultural businesses</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Other trade and service businesses</li>
+        </ul>
+        <p class="tafs-card__desc">Lenders may consider the purchase alongside the business's trading history, financial commitments and intended use.</p>
+        <p class="tafs-card__desc">TAFS can review eligible new and used dual cab purchases.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Single cab and cab chassis ute finance</h2>
+        <p class="tafs-card__desc">Single cab and cab chassis utes are often used where load-carrying space and tray configuration are important.</p>
+        <p class="tafs-card__desc">Businesses may purchase these vehicles for transporting tools, materials and commercial equipment.</p>
+        <p class="tafs-card__desc">The vehicle may also be fitted with a tray, storage compartments or other accessories.</p>
+        <p class="tafs-card__desc">Where the body or equipment is supplied separately, additional quotes may be required.</p>
+        <p class="tafs-card__desc">TAFS can review the complete purchase and determine which components may be included in the finance.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">4x4 ute finance</h2>
+        <p class="tafs-card__desc">Businesses working across construction sites, rural properties and other locations may require a 4x4 ute.</p>
+        <p class="tafs-card__desc">The vehicle's suitability depends on its intended operation, specifications and load requirements.</p>
+        <p class="tafs-card__desc">The lender will generally consider the vehicle's age, condition, purchase price and the business application.</p>
+        <p class="tafs-card__desc">A 4x4 vehicle does not automatically qualify for commercial finance solely because of its drivetrain.</p>
+        <p class="tafs-card__desc">The lender must still be satisfied with the business purpose and overall transaction.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Ute finance for tradespeople
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Ute finance for tradespeople</h2>
+        <div class="tafs-prose">
+          <p>For many tradespeople, a ute is used throughout the working day.</p>
+          <p>An electrician may need a vehicle for tools and equipment.</p>
+        </div>
+      </div>
+      <div>
+        <div class="tafs-prose">
+          <p>A plumber may require a ute with storage compartments and space for materials.</p>
+          <p>A builder may need a vehicle suited to travelling between multiple job sites.</p>
+          <p>Purchasing another ute can help support an additional employee or replace a vehicle already being used by the business.</p>
+          <p>TAFS can review the purchase alongside the trade business's income, existing commitments and financial position.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Ute finance for construction and civil businesses
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Ute finance for construction and civil businesses</h2>
+        <div class="tafs-prose">
+          <p>Construction and civil businesses may require utes for site supervisors, project managers, maintenance staff and other operational roles.</p>
+          <p>The lender can consider the purchase alongside existing vehicles and machinery finance.</p>
+          <p>TAFS can review how the new ute fits into the wider business.</p>
+        </div>
+      </div>
+      <div>
+        <p class="tafs-prose" style="margin-bottom:16px"><strong>A business may purchase a ute to:</strong></p>
+        <ul class="tafs-ticks tafs-ticks--boxed">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Replace an ageing vehicle</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Support another employee</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Service additional job sites</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Expand its vehicle fleet</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Transport tools and equipment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Ute finance for agricultural businesses
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Ute finance for agricultural businesses</h2>
+        <div class="tafs-prose">
+          <p>Utes are commonly used in agricultural operations.</p>
+        </div>
+      </div>
+      <div>
+        <div class="tafs-prose">
+          <p>A farming business may require a vehicle for travelling around properties, transporting equipment or supporting day-to-day operations.</p>
+          <p>The lender may consider business income, existing commitments and the vehicle's commercial use.</p>
+          <p>Where the business has seasonal income, an appropriate repayment structure may be considered, subject to lender availability.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — First business ute / adding another ute
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+
+    <div class="tafs-grid tafs-grid--2">
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Buying your first business ute?</h2>
+        <p class="tafs-card__desc">Purchasing your first ute for business use can be an important step.</p>
+        <p class="tafs-card__desc">You may be starting a trade business, moving into subcontracting or replacing a privately owned vehicle with a dedicated business vehicle.</p>
+        <p class="tafs-card__desc"><strong>For newer businesses, lenders may consider:</strong></p>
+        <ul class="tafs-ticks" style="grid-template-columns:1fr 1fr;margin:4px 0 18px">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ABN history</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Industry experience</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Income</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Credit profile</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Existing financial commitments</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deposit</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vehicle age and value</li>
+        </ul>
+        <p class="tafs-card__desc">TAFS reviews the application before identifying suitable lender options.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Adding another ute to your fleet?</h2>
+        <p class="tafs-card__desc">An established business may purchase additional utes to support new employees or operations across multiple locations.</p>
+        <p class="tafs-card__desc"><strong>The lender may assess:</strong></p>
+        <ul class="tafs-ticks" style="grid-template-columns:1fr;margin:4px 0 18px">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Existing vehicle fleet</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Current vehicle finance</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Trading history</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Business cash flow</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Purchase price</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Proposed repayments</li>
+        </ul>
+        <p class="tafs-card__desc">For businesses regularly replacing vehicles, TAFS can review the new purchase in the context of the wider fleet.</p>
+      </article>
+    </div>
+    <div class="tafs-btns" style="margin-top:32px;justify-content:center">
+      <a class="tafs-btn tafs-btn--outline" href="/contact">Talk to a TAFS Broker</a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — New and used ute finance
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">New and used ute finance</h2>
+        <div class="tafs-prose">
+          <p>TAFS can help arrange finance for new and used business utes.</p>
+        </div>
+        <h3 class="tafs-h3" style="margin-top:28px">New ute finance</h3>
+        <div class="tafs-prose">
+          <p>New vehicles generally include clear manufacturer specifications, dealer documentation and an expected working life.</p>
+          <p>The lender may consider the vehicle, purchase price and business circumstances.</p>
+        </div>
+        <h3 class="tafs-h3" style="margin-top:28px">Used ute finance</h3>
+        <div class="tafs-prose">
+          <p>Used vehicles can vary significantly in age, kilometres and condition.</p>
+          <p>Older or higher-kilometre utes may have fewer suitable lenders.</p>
+        </div>
+      </div>
+      <div>
+        <p class="tafs-prose" style="margin-bottom:16px"><strong>For a used ute, lenders may consider:</strong></p>
+        <ul class="tafs-ticks tafs-ticks--boxed">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Manufacturing year</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kilometres travelled</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Service history</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Overall condition</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Purchase price</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Modifications</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Expected remaining working life</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Financing ute trays, canopies and work accessories
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Financing ute trays, canopies and work accessories</h2>
+        <div class="tafs-prose">
+          <p>A business ute may require additional accessories to suit its commercial purpose.</p>
+          <p>Depending on the lender, eligible accessories may be included in the vehicle finance.</p>
+          <p>Where the accessories are supplied separately, additional invoices or installation details may be required.</p>
+          <p>The lender may assess the vehicle and fitted equipment together.</p>
+          <p>TAFS can review the complete purchase before recommending a finance structure.</p>
+        </div>
+      </div>
+      <div>
+        <p class="tafs-prose" style="margin-bottom:16px"><strong>These can include:</strong></p>
+        <ul class="tafs-ticks tafs-ticks--boxed">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Trays</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Canopies</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Toolboxes</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Storage systems</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Roof racks</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tow bars</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Other approved fitted accessories</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Financing a ute with a trade-in
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Financing a ute with a trade-in</h2>
+        <div class="tafs-prose">
+          <p>A business replacing an existing ute may use its trade-in value toward the purchase.</p>
+          <p>Where finance remains on the old vehicle, the outstanding payout must also be considered.</p>
+          <p>This can help establish how much finance the business requires.</p>
+        </div>
+      </div>
+      <div>
+        <p class="tafs-prose" style="margin-bottom:16px"><strong>TAFS can review:</strong></p>
+        <ul class="tafs-ticks tafs-ticks--boxed">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>New vehicle purchase price</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Existing ute trade-in value</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Finance payout</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Available contribution</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Proposed new finance amount</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Dealer, private sale and auction ute finance
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+    <h2 class="tafs-h2" style="margin-bottom:36px">Dealer, private sale and auction ute finance</h2>
+
+    <div class="tafs-grid tafs-grid--3">
+      <article class="tafs-card tafs-card--lg">
+        <h3 class="tafs-card__title">Dealer purchases</h3>
+        <p class="tafs-card__desc">Dealer purchases generally involve established vehicle documentation and supplier invoices.</p>
+        <p class="tafs-card__desc">This can help keep settlement straightforward.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h3 class="tafs-card__title">Private sales</h3>
+        <p class="tafs-card__desc">TAFS can review finance for eligible utes purchased directly from another business or private seller.</p>
+        <p class="tafs-card__desc">The lender may require additional seller, ownership and vehicle checks before settlement.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h3 class="tafs-card__title">Auction purchases</h3>
+        <p class="tafs-card__desc">Businesses may purchase utes through commercial vehicle auctions.</p>
+        <p class="tafs-card__desc">Auction payment deadlines can be strict, so discussing finance before bidding is important.</p>
+        <p class="tafs-card__desc">Final approval remains subject to the vehicle meeting lender requirements.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Chattel mortgage / balloon payment
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+
+    <div class="tafs-grid tafs-grid--2">
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Chattel mortgage finance for business utes</h2>
+        <p class="tafs-card__desc">A chattel mortgage is a common commercial finance structure used for business vehicles.</p>
+        <p class="tafs-card__desc">Under this arrangement, the borrower generally owns the ute while the lender holds security over it until the finance is repaid.</p>
+        <p class="tafs-card__desc">The agreement may involve regular repayments over an agreed term.</p>
+        <p class="tafs-card__desc">Depending on the lender, a balloon payment may also be available.</p>
+        <p class="tafs-card__desc">The appropriate structure depends on the vehicle, business and financial circumstances.</p>
+        <p class="tafs-card__desc">TAFS can explain the available repayment options.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Can you finance a ute with a balloon payment?</h2>
+        <p class="tafs-card__desc">Potentially.</p>
+        <p class="tafs-card__desc">Some lenders offer commercial vehicle finance with a balloon payment.</p>
+        <p class="tafs-card__desc">This involves leaving an agreed amount payable at the end of the finance term.</p>
+        <p class="tafs-card__desc">A balloon can reduce scheduled repayments during the agreement, but the final payment still needs to be made.</p>
+        <p class="tafs-card__desc">Businesses should consider the total finance cost, expected vehicle value and ability to meet the final amount.</p>
+        <p class="tafs-card__desc">TAFS can compare suitable structures and explain the repayment obligations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- =====================================================================
+     MODULE — Sole traders / newer businesses / low doc
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+
+    <div class="tafs-grid tafs-grid--2">
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Ute finance for sole traders</h2>
+        <p class="tafs-card__desc">Sole traders can apply for commercial finance when purchasing a ute for business purposes.</p>
+        <p class="tafs-card__desc">The lender may consider personal and business financial information together.</p>
+        <p class="tafs-card__desc"><strong>Relevant factors can include:</strong></p>
+        <ul class="tafs-ticks" style="grid-template-columns:1fr 1fr;margin:4px 0 18px">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ABN history</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Business income</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Personal financial commitments</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Credit history</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vehicle price</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deposit</li>
+        </ul>
+        <p class="tafs-card__desc">TAFS can review the individual circumstances.</p>
+      </article>
+
+      <article class="tafs-card tafs-card--lg">
+        <h2 class="tafs-card__title">Ute finance for newer businesses</h2>
+        <p class="tafs-card__desc">A business with a recently registered ABN may still have finance options.</p>
+        <p class="tafs-card__desc">Some lenders consider relevant industry experience and the applicant's wider financial position where trading history is limited.</p>
+        <p class="tafs-card__desc"><strong>The available options can depend on:</strong></p>
+        <ul class="tafs-ticks" style="grid-template-columns:1fr 1fr;margin:4px 0 18px">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ABN age</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Credit profile</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Income</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Industry experience</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deposit</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ute age and value</li>
+        </ul>
+        <p class="tafs-card__desc">TAFS can assess the application against suitable lender requirements.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Low doc ute finance
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-split tafs-split--top tafs-split--even">
+      <div>
+        <h2 class="tafs-h2">Low doc ute finance</h2>
+        <div class="tafs-prose">
+          <p>Some established businesses may qualify for commercial ute finance with reduced financial documentation.</p>
+        </div>
+      </div>
+      <div>
+        <div class="tafs-prose">
+          <p>Eligibility can depend on trading history, credit profile, GST registration, vehicle value and lender requirements.</p>
+          <p>A reduced-documentation application does not mean no financial assessment is completed.</p>
+          <p>TAFS can review whether low doc or standard finance may be appropriate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — What lenders look at for ute finance
+     Six factors across a 3-column grid fills two full rows.
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+    <h2 class="tafs-h2">What lenders look at for ute finance</h2>
+    <div class="tafs-prose" style="margin-bottom:36px">
+      <p>There isn't one checklist every lender uses.</p>
+    </div>
+
+    <div class="tafs-grid tafs-grid--3">
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V8.5L12 4l8 4.5V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 20h18M10 20v-5h4v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3 class="tafs-card__title">Your business</h3>
+        <p class="tafs-card__desc">Trading history, turnover, cash flow and existing commitments.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 20v-1.5a3.5 3.5 0 00-3.5-3.5h-6A3.5 3.5 0 004 18.5V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10.5" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M17.5 4.6a3.4 3.4 0 010 6.6M20 20v-1.5a3.5 3.5 0 00-2.4-3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3 class="tafs-card__title">Industry experience</h3>
+        <p class="tafs-card__desc">Relevant experience, particularly for newer businesses.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="16" width="12" height="4.2" rx="2.1" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 16v-4.5h5.5V16M10 12.5l4.5-6.5 5 2.5-1.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 12.7l2.3 2.6-3.2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 class="tafs-card__title">The ute</h3>
+        <p class="tafs-card__desc">Make, model, age, kilometres, condition and purchase value.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 6.5l2.2 2.2L22 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 class="tafs-card__title">Intended use</h3>
+        <p class="tafs-card__desc">How the vehicle will be used within the business.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M7 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3 class="tafs-card__title">Credit profile</h3>
+        <p class="tafs-card__desc">Personal and business credit history.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M14.4 9.3c-.5-.8-1.4-1.2-2.4-1.2-1.4 0-2.4.8-2.4 1.9 0 2.6 5 1.4 5 4 0 1.2-1.1 2-2.6 2-1.1 0-2.1-.5-2.6-1.3M12 6.4v11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3 class="tafs-card__title">Deposit or trade-in</h3>
+        <p class="tafs-card__desc">Any contribution toward the purchase.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — What documents are required for ute finance?
+     Twelve items across three columns fills four full rows.
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white">
+  <div class="tafs-pm__wrap">
+    <h2 class="tafs-h2">What documents are required for ute finance?</h2>
+    <div class="tafs-prose" style="margin-bottom:28px">
+      <p>Depending on the lender and application, documents may include:</p>
+    </div>
+
+    <ul class="tafs-ticks tafs-ticks--3">
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Identification</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ABN details</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Business bank statements</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>BAS</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Financial statements</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vehicle quote or invoice</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Make and model</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Manufacturing year</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kilometres</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>VIN</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Existing finance details</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.3l2.6 2.6L14.2 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deposit or trade-in information</li>
+    </ul>
+
+    <div class="tafs-prose" style="margin-top:28px">
+      <p>Not every application requires every document.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CASE STUDY — 2026 Isuzu D-Max SX Single Cab, $44,000, landscaping and
+     maintenance business.
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--tint">
+  <div class="tafs-pm__wrap">
+    <article class="tafs-case">
+      <div class="tafs-case__body">
+        <span class="tafs-case__eyebrow">Recent TAFS deal</span>
+        <h2 class="tafs-case__title">A recent TAFS ute finance deal</h2>
+        <p>TAFS arranged $44,000 in finance for a 2026 Isuzu D-Max SX Single Cab ute for a landscaping and maintenance business, with the transaction successfully settled in November 2026.</p>
+        <p>For businesses working across landscaping, trades and property maintenance, having a suitable commercial vehicle is an important part of day-to-day operations. Single cab utes provide a practical option for businesses requiring load-carrying space and the flexibility to transport tools and equipment.</p>
+        <p>For this transaction, TAFS arranged a 60-month chattel mortgage through Branded Financial Services, providing a five-year finance structure for the vehicle.</p>
+        <p>The ute was purchased through a dealership, with the finance successfully settled.</p>
+        <p>Whether a business is replacing an older work ute, purchasing its first commercial vehicle or adding another vehicle to its fleet, TAFS can help identify suitable finance options based on the vehicle and overall application.</p>
+        <ul class="tafs-case__facts">
+          <li class="tafs-case__fact">$44,000 financed</li>
+          <li class="tafs-case__fact">2026 Isuzu D-Max SX Single Cab</li>
+          <li class="tafs-case__fact">60-month chattel mortgage</li>
+        </ul>
+      </div>
+      <div class="tafs-case__media">
+        <img src="https://22064565.fs1.hubspotusercontent-ap1.net/hubfs/22064565/Denise/White%20Isuzu%20Utility%20Truck%20at%20Landscaping%20Site.png"
+             alt="White Isuzu utility truck at a landscaping site" loading="lazy" decoding="async">
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — Why TAFS
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white tafs-pm__sec--photo">
+  <img class="tafs-pm__bg"
+       src="https://assetfinanceshop.com.au/hs-fs/hubfs/Denise/prime%20mover%20wheels%20close%20up.png?width=1400&amp;name=prime%20mover%20wheels%20close%20up.png"
+       alt="" loading="lazy" decoding="async">
+  <div class="tafs-pm__wrap">
+    <span class="tafs-pill">Why TAFS</span>
+    <h2 class="tafs-h2" style="margin-bottom:36px">Why businesses use TAFS for ute finance</h2>
+
+    <div class="tafs-grid tafs-grid--4">
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9.6L12 4l9 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.8v7.6M9.9 10.8v7.6M14.1 10.8v7.6M18.4 10.8v7.6M3 20.6h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3 class="tafs-card__title">80+ lenders</h3>
+        <p class="tafs-card__desc">We have access to banks and specialist commercial lenders with different approaches to business vehicle finance.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 20v-1.5a3.5 3.5 0 00-3.5-3.5h-6A3.5 3.5 0 004 18.5V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10.5" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M17.5 4.6a3.4 3.4 0 010 6.6M20 20v-1.5a3.5 3.5 0 00-2.4-3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3 class="tafs-card__title">Internal credit team</h3>
+        <p class="tafs-card__desc">Applications are reviewed before submission so the lender receives a clear picture of the business, vehicle and proposed purchase.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="16" width="12" height="4.2" rx="2.1" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 16v-4.5h5.5V16M10 12.5l4.5-6.5 5 2.5-1.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 12.7l2.3 2.6-3.2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 class="tafs-card__title">Specialised asset finance brokers</h3>
+        <p class="tafs-card__desc">Our team works with Australian businesses purchasing utes, cars, vans, trucks, trailers and machinery.</p>
+      </article>
+
+      <article class="tafs-card">
+        <span class="tafs-card__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V7l8-4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12.2l2.1 2.1 4-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 class="tafs-card__title">Support through settlement</h3>
+        <p class="tafs-card__desc">We help coordinate dealer or seller documentation, lender requirements and settlement.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — LENDER MARQUEE  (template-fixed)
+     ===================================================================== -->
+<div class="tafs-ps">
+  <div class="tafs-ps__inner">
+    <p class="tafs-ps__label">Trusted lender partners:</p>
+    <div class="tafs-ps__marquee">
+      <div class="tafs-ps__track">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/azora.png?height=120" alt="Azora" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/banjo.png?height=120" alt="Banjo" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/bizcap.png?height=120" alt="Bizcap" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/branded-financial.png?height=120" alt="Branded Financial" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/capify.png?height=120" alt="Capify" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/cfi-finance.png?height=120" alt="CFI Finance" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/dynamoney.png?height=120" alt="Dynamoney" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/finance-one.png?height=120" alt="Finance One" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/grenke.png?height=120" alt="Grenke" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/judo-bank.png?height=120" alt="Judo Bank" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/lumi.png?height=120" alt="Lumi" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/moneyme.png?height=120" alt="MoneyMe" loading="lazy">
+        <!-- duplicate set for the seamless -50% loop -->
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/azora.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/banjo.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/bizcap.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/branded-financial.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/capify.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/cfi-finance.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/dynamoney.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/finance-one.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/grenke.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/judo-bank.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/lumi.png?height=120" alt="" aria-hidden="true" loading="lazy">
+        <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/partners/moneyme.png?height=120" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODULE — PROCESS
+     ===================================================================== -->
+<section class="tafs-proc">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-proc__head">
+      <span class="tafs-pill">The TAFS Process</span>
+      <h2 class="tafs-h2">How ute finance works with TAFS</h2>
+    </div>
+
+    <ul class="tafs-proc__steps">
+      <li class="tafs-proc__step">
+        <div class="tafs-proc__step-top">
+          <span class="tafs-proc__num">Step 1</span>
+          <span class="tafs-proc__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="16" width="12" height="4.2" rx="2.1" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 16v-4.5h5.5V16M10 12.5l4.5-6.5 5 2.5-1.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 12.7l2.3 2.6-3.2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <h3 class="tafs-proc__step-title">Tell us about the ute</h3>
+        <p class="tafs-proc__step-desc">Send us the vehicle details, purchase price, seller information and some information about your business.</p>
+      </li>
+
+      <li class="tafs-proc__step">
+        <div class="tafs-proc__step-top">
+          <span class="tafs-proc__num">Step 2</span>
+          <span class="tafs-proc__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        </div>
+        <h3 class="tafs-proc__step-title">We review the application</h3>
+        <p class="tafs-proc__step-desc">Our team assesses the business, vehicle, finance requirements and any existing commitments.</p>
+      </li>
+
+      <li class="tafs-proc__step">
+        <div class="tafs-proc__step-top">
+          <span class="tafs-proc__num">Step 3</span>
+          <span class="tafs-proc__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 6.5l2.2 2.2L22 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <h3 class="tafs-proc__step-title">We identify suitable options</h3>
+        <p class="tafs-proc__step-desc">We compare the application against lenders from our panel and explain available finance structures.</p>
+      </li>
+
+      <li class="tafs-proc__step">
+        <div class="tafs-proc__step-top">
+          <span class="tafs-proc__num">Step 4</span>
+          <span class="tafs-proc__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V7l8-4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12.2l2.1 2.1 4-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <h3 class="tafs-proc__step-title">We manage approval and settlement</h3>
+        <p class="tafs-proc__step-desc">Once you've selected an option, we coordinate the lender requirements and settlement documentation.</p>
+      </li>
+    </ul>
+
+    <div class="tafs-btns tafs-proc__cta">
+      <a class="tafs-btn tafs-btn--soft" href="#quote">Start Your Application</a>
+      <a class="tafs-btn tafs-btn--white" href="tel:+611300558758">Call 1300 558 758</a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MODULE — FAQ  (FAQPage schema follows the section and mirrors these
+     answers word for word — keep the two in sync)
+     ===================================================================== -->
+<section class="tafs-faq">
+  <div class="tafs-pm__wrap">
+    <div class="tafs-faq__head">
+      <span class="tafs-pill">FAQ</span>
+      <h2 class="tafs-h2 tafs-faq__title">Ute Finance FAQs</h2>
+      <div class="tafs-prose"><p>We don't just send applications out. We structure them properly from the start.</p></div>
+    </div>
+
+    <ul class="tafs-faq__list">
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I finance a ute for my business?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Yes. Eligible businesses can apply for commercial finance to purchase a ute for business purposes.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I finance a used ute?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Yes, potentially. Lenders may assess the vehicle's age, kilometres, condition and purchase price.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I finance an older ute?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Selected lenders may consider older vehicles, depending on the vehicle and application.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I finance a dual cab ute?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Yes. Eligible dual cab utes can be considered for business vehicle finance.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I finance a 4x4 ute?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Yes, potentially. The lender will consider the vehicle and its business use alongside the applicant.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I include a canopy or toolbox in the finance?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Potentially. Eligible fitted accessories may be included, depending on lender requirements.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can a sole trader finance a ute?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Yes. Sole traders can apply for eligible commercial vehicle finance.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can a new ABN business get ute finance?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Potentially. Industry experience, credit profile, income and deposit may influence eligibility.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Is low doc ute finance available?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Potentially. Some established businesses may qualify for reduced-documentation finance.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Do I need a deposit?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Not in every case. Some eligible applicants may qualify for full purchase-price finance.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I buy a ute through a private seller?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Yes, potentially. Additional seller, ownership and vehicle checks may be required.</p>
+        <a class="tafs-faq__rel" href="/business-vehicle-finance/private-sale-vehicle-finance" data-unpublished="true">Private sale vehicle finance &rarr;</a></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>Can I finance a ute with a balloon payment?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Potentially. Some lenders offer balloon structures, subject to eligibility and finance conditions.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>How long can I finance a business ute for?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Terms depend on the lender, vehicle and applicant. Vehicle age and expected remaining working life may influence the available term.</p></div>
+      </details></li>
+
+      <li class="tafs-faq__item"><details>
+        <summary><span>How quickly can ute finance be approved?</span><svg class="tafs-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <div class="tafs-faq__answer"><p>Straightforward applications may progress quickly once the required information is available. Timing depends on the lender and transaction.</p></div>
+      </details></li>
+    </ul>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Can I finance a ute for my business?","acceptedAnswer":{"@type":"Answer","text":"Yes. Eligible businesses can apply for commercial finance to purchase a ute for business purposes."}},
+    {"@type":"Question","name":"Can I finance a used ute?","acceptedAnswer":{"@type":"Answer","text":"Yes, potentially. Lenders may assess the vehicle's age, kilometres, condition and purchase price."}},
+    {"@type":"Question","name":"Can I finance an older ute?","acceptedAnswer":{"@type":"Answer","text":"Selected lenders may consider older vehicles, depending on the vehicle and application."}},
+    {"@type":"Question","name":"Can I finance a dual cab ute?","acceptedAnswer":{"@type":"Answer","text":"Yes. Eligible dual cab utes can be considered for business vehicle finance."}},
+    {"@type":"Question","name":"Can I finance a 4x4 ute?","acceptedAnswer":{"@type":"Answer","text":"Yes, potentially. The lender will consider the vehicle and its business use alongside the applicant."}},
+    {"@type":"Question","name":"Can I include a canopy or toolbox in the finance?","acceptedAnswer":{"@type":"Answer","text":"Potentially. Eligible fitted accessories may be included, depending on lender requirements."}},
+    {"@type":"Question","name":"Can a sole trader finance a ute?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sole traders can apply for eligible commercial vehicle finance."}},
+    {"@type":"Question","name":"Can a new ABN business get ute finance?","acceptedAnswer":{"@type":"Answer","text":"Potentially. Industry experience, credit profile, income and deposit may influence eligibility."}},
+    {"@type":"Question","name":"Is low doc ute finance available?","acceptedAnswer":{"@type":"Answer","text":"Potentially. Some established businesses may qualify for reduced-documentation finance."}},
+    {"@type":"Question","name":"Do I need a deposit?","acceptedAnswer":{"@type":"Answer","text":"Not in every case. Some eligible applicants may qualify for full purchase-price finance."}},
+    {"@type":"Question","name":"Can I buy a ute through a private seller?","acceptedAnswer":{"@type":"Answer","text":"Yes, potentially. Additional seller, ownership and vehicle checks may be required."}},
+    {"@type":"Question","name":"Can I finance a ute with a balloon payment?","acceptedAnswer":{"@type":"Answer","text":"Potentially. Some lenders offer balloon structures, subject to eligibility and finance conditions."}},
+    {"@type":"Question","name":"How long can I finance a business ute for?","acceptedAnswer":{"@type":"Answer","text":"Terms depend on the lender, vehicle and applicant. Vehicle age and expected remaining working life may influence the available term."}},
+    {"@type":"Question","name":"How quickly can ute finance be approved?","acceptedAnswer":{"@type":"Answer","text":"Straightforward applications may progress quickly once the required information is available. Timing depends on the lender and transaction."}}
+  ]
+}
+</script>
+
+<!-- =====================================================================
+     MODULE — RELATED PAGES
+     Live pages have no data-unpublished flag; remove it from the others as
+     each page is published. Slugs for the vehicle pages are assumed —
+     confirm before publishing.
+     ===================================================================== -->
+<section class="tafs-pm__sec tafs-pm__sec--white tafs-rel__section">
+  <div class="tafs-pm__wrap">
+    <h2 class="tafs-h2" style="margin-bottom:36px">More business vehicle finance options</h2>
+
+    <div class="tafs-rel">
+      <a class="tafs-rel__card" href="https://assetfinanceshop.com.au/business-vehicle-finance">
+        <h3 class="tafs-rel__title">Business Vehicle Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Explore commercial vehicle finance options across the TAFS range.</p>
+      </a>
+
+      <a class="tafs-rel__card" href="/business-vehicle-finance/van-finance" data-unpublished="true">
+        <h3 class="tafs-rel__title">Van Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Finance for vans used by trades, delivery operators and commercial businesses.</p>
+      </a>
+
+      <a class="tafs-rel__card" href="/business-vehicle-finance/business-car-finance" data-unpublished="true">
+        <h3 class="tafs-rel__title">Business Car Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Finance for passenger vehicles purchased for business purposes.</p>
+      </a>
+
+      <a class="tafs-rel__card" href="/business-vehicle-finance/fleet-vehicle-finance" data-unpublished="true">
+        <h3 class="tafs-rel__title">Fleet Vehicle Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Finance for businesses purchasing or replacing multiple commercial vehicles.</p>
+      </a>
+
+      <a class="tafs-rel__card" href="/business-vehicle-finance/new-business-vehicle-finance" data-unpublished="true">
+        <h3 class="tafs-rel__title">New Business Vehicle Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Finance for brand-new business vehicles.</p>
+      </a>
+
+      <a class="tafs-rel__card" href="/business-vehicle-finance/used-business-vehicle-finance" data-unpublished="true">
+        <h3 class="tafs-rel__title">Used Business Vehicle Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Finance for second-hand commercial vehicles.</p>
+      </a>
+
+      <a class="tafs-rel__card" href="/business-vehicle-finance/private-sale-vehicle-finance" data-unpublished="true">
+        <h3 class="tafs-rel__title">Private Sale Vehicle Finance <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+        <p class="tafs-rel__desc">Finance for vehicles purchased directly from another owner.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</div><!-- /.tafs-pm -->
+<!-- =====================================================================
+     CLOSING CTA BAND — ute-finance
+     Separate module: drop this into the dnd_area below the page module.
+     If the theme already renders a CTA band, simply do not add this one.
+     ===================================================================== -->
+<div class="tafs-pm">
+<section class="tafs-cf">
+  <div class="tafs-cf__wrap">
+    <div class="tafs-cf__cta">
+      <div class="tafs-cf__cta-bg">
+        <img src="https://assetfinanceshop.com.au/hs-fs/hubfs/Denise/oLOfYo1cPoAG5hOVslhFikTbA.jpg?width=2000&amp;name=oLOfYo1cPoAG5hOVslhFikTbA.jpg"
+             alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="tafs-cf__cta-overlay"></div>
+      <div class="tafs-cf__cta-inner">
+        <span class="tafs-cf__cta-logo">
+          <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/AR5k93KxRdnV8M0N7Z62Lf6zmQA.png" alt="">
+          <img src="https://assetfinanceshop.com.au/hubfs/raw_assets/public/tafs-theme/images/tpBTehk9uv8RBgofPGRzxBXpKLE.png" alt="TAFS">
+        </span>
+        <h2 class="tafs-cf__title">Ready to finance your next work ute?</h2>
+        <div class="tafs-cf__sub">
+          <p>Whether you're replacing your current ute or adding another vehicle to the business, tell us what you're buying and where your business is at.</p>
+          <p>We'll review the purchase and identify suitable finance options across our lender panel.</p>
+        </div>
+        <div class="tafs-cf__btns">
+          <a class="tafs-btn tafs-btn--white" href="#quote">Get a Finance Quote</a>
+          <a class="tafs-btn tafs-btn--ghost" href="/calculator">Calculate Repayments</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /.tafs-pm -->
